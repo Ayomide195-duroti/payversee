@@ -1120,6 +1120,269 @@
         max-width: 90vw;
         display: none;
       }
+
+      /* ---------- motion + home extras ---------- */
+      @keyframes pgIn {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes up {
+        from {
+          transform: translateY(46px);
+          opacity: 0;
+        }
+        to {
+          transform: none;
+          opacity: 1;
+        }
+      }
+      @keyframes shim {
+        to {
+          background-position: -200% 0;
+        }
+      }
+      @keyframes tin {
+        from {
+          opacity: 0;
+          transform: translate(-50%, -12px);
+        }
+        to {
+          opacity: 1;
+          transform: translate(-50%, 0);
+        }
+      }
+      .pg.in > * {
+        animation: pgIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      .pg.in > *:nth-child(2) {
+        animation-delay: 0.05s;
+      }
+      .pg.in > *:nth-child(3) {
+        animation-delay: 0.1s;
+      }
+      .pg.in > *:nth-child(4) {
+        animation-delay: 0.15s;
+      }
+      .pg.in > *:nth-child(5) {
+        animation-delay: 0.2s;
+      }
+      .pg.in > *:nth-child(6) {
+        animation-delay: 0.25s;
+      }
+      .pg.in > *:nth-child(7) {
+        animation-delay: 0.3s;
+      }
+      .pg.in > *:nth-child(n + 8) {
+        animation-delay: 0.35s;
+      }
+      .sheet .bg {
+        animation: fadeIn 0.25s;
+      }
+      .sb {
+        animation: up 0.36s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      #toast {
+        animation: tin 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .btn,
+      .qa button,
+      .tk,
+      .nav button,
+      .bn button,
+      .em button {
+        transition:
+          transform 0.14s,
+          background 0.15s;
+      }
+      .btn:active,
+      .qa button:active,
+      .tk:active,
+      .nav button:active,
+      .bn button:active,
+      .em button:active {
+        transform: scale(0.96);
+      }
+      .sh {
+        background: linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.04) 25%,
+          rgba(255, 255, 255, 0.11) 50%,
+          rgba(255, 255, 255, 0.04) 75%
+        );
+        background-size: 200% 100%;
+        animation: shim 1.3s linear infinite;
+        border-radius: 20px;
+      }
+      .sk {
+        display: grid;
+        gap: 14px;
+        padding-top: 62px;
+      }
+      .sk1 {
+        height: 200px;
+      }
+      .sk2 {
+        height: 52px;
+      }
+      .sk3 {
+        height: 120px;
+      }
+      .sk4 {
+        height: 96px;
+      }
+      .car {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 12px;
+        scrollbar-width: none;
+        border-radius: 22px;
+      }
+      .car::-webkit-scrollbar {
+        display: none;
+      }
+      .bn {
+        flex: 0 0 100%;
+        scroll-snap-align: start;
+        border-radius: 22px;
+        padding: 18px;
+        min-height: 152px;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(150, 172, 255, 0.22);
+      }
+      .bn.b1 {
+        background: linear-gradient(135deg, #3b2a8a, #1a1046);
+      }
+      .bn.b2 {
+        background: linear-gradient(135deg, #1c3a8f, #0b1740);
+      }
+      .bn.b3 {
+        background: linear-gradient(135deg, #0f4c75, #0a1a3a);
+      }
+      .bn small {
+        display: inline-block;
+        border: 1px solid rgba(255, 213, 138, 0.5);
+        color: #ffd58a;
+        border-radius: 99px;
+        padding: 3px 10px;
+        font-size: 0.62rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+      .bn h3 {
+        font-size: 1.15rem;
+        margin: 10px 0 4px;
+      }
+      .bn p {
+        font-size: 0.8rem;
+        color: #c5cff0;
+        max-width: 82%;
+        line-height: 1.45;
+      }
+      .bn button {
+        margin-top: 12px;
+        border: 0;
+        border-radius: 11px;
+        background: #ffd58a;
+        color: #241a00;
+        font: 800 0.82rem var(--font);
+        padding: 9px 14px;
+        cursor: pointer;
+      }
+      .dots {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 10px;
+      }
+      .dots i {
+        width: 7px;
+        height: 7px;
+        border-radius: 9px;
+        background: rgba(255, 255, 255, 0.2);
+        transition: all 0.35s;
+      }
+      .dots i.on {
+        width: 22px;
+        background: var(--blue-hi);
+      }
+      .pill {
+        margin-left: auto;
+        background: rgba(85, 217, 166, 0.14);
+        border: 1px solid rgba(85, 217, 166, 0.3);
+        color: #8be8c4;
+        border-radius: 99px;
+        padding: 4px 10px;
+        font-size: 0.7rem;
+        font-weight: 700;
+      }
+      .tier {
+        margin-left: auto;
+        background: rgba(82, 113, 255, 0.16);
+        border: 1px solid rgba(124, 148, 255, 0.3);
+        color: #b4c2ff;
+        border-radius: 99px;
+        padding: 5px 11px;
+        font-size: 0.7rem;
+        font-weight: 700;
+      }
+      .bell {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+        border: 1px solid rgba(124, 148, 255, 0.25);
+        background: rgba(255, 255, 255, 0.04);
+        color: #fff;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+      }
+      .em {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .em::-webkit-scrollbar {
+        display: none;
+      }
+      .em button {
+        flex: 0 0 auto;
+        min-width: 142px;
+        text-align: left;
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(124, 148, 255, 0.16);
+        border-radius: 18px;
+        padding: 14px;
+        color: var(--text);
+        font: 600 0.8rem var(--font);
+        cursor: pointer;
+        display: grid;
+        gap: 8px;
+      }
+      .em small {
+        color: var(--mute);
+        font-weight: 500;
+        font-size: 0.7rem;
+      }
+      .em .ic {
+        color: var(--blue-hi);
+      }
       @media (prefers-reduced-motion: reduce) {
         * {
           animation: none !important;
@@ -1295,8 +1558,11 @@
 
     <div id="app">
       <div id="view">
-        <div class="g" style="margin-top: 40px; text-align: center">
-          <b>Loading your dashboard...</b>
+        <div class="sk" aria-label="Loading">
+          <div class="sk1 sh"></div>
+          <div class="sk2 sh"></div>
+          <div class="sk3 sh"></div>
+          <div class="sk4 sh"></div>
         </div>
       </div>
       <nav class="nav"><div id="nav"></div></nav>
@@ -1375,7 +1641,10 @@
         }
 
         var TEST_MODE = true; /* no real money moves until a payment provider is connected */
-        var user = null,
+        var shown = 0,
+          cTimer = null,
+          anim = true,
+          user = null,
           S = null,
           tab = "home",
           seg = "normal",
@@ -1398,6 +1667,7 @@
           eyeoff:
             "M3 3l18 18M10.6 5.7A9.9 9.9 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-3.1 3.9M6.6 6.9A15.6 15.6 0 0 0 2.5 12S6 18.5 12 18.5c1.6 0 3-.4 4.3-1",
           hist: "M4 12a8 8 0 1 0 2.5-5.8M4 5v4h4M12 8v4l3 2",
+          bell: "M6 9a6 6 0 0 1 12 0c0 6 2 7.5 2 7.5H4S6 15 6 9zM10 20a2 2 0 0 0 4 0",
         };
         function ic(n) {
           return (
@@ -1584,8 +1854,14 @@
             '<div class="g bal"><svg class="dec" viewBox="0 0 260 200" aria-hidden="true"><path d="M0 150C60 90 130 150 260 40"/><path d="M0 170C70 110 140 170 260 64"/><path d="M0 190C80 130 150 190 260 88"/><path d="M0 130C50 70 120 130 260 16"/></svg>' +
             '<div class="lbl">Total balance <button data-act="hide" aria-label="Show or hide balance"><svg class="ic" viewBox="0 0 24 24"><path d="' +
             (h ? P.eyeoff : P.eye) +
-            '"/></svg></button></div>' +
-            '<div class="amt">' +
+            '"/></svg></button>' +
+            (!h && dayEarn()
+              ? '<span class="pill">+' + naira(dayEarn()) + " today</span>"
+              : "") +
+            "</div>" +
+            '<div class="amt" data-v="' +
+            S.bal +
+            '">' +
             m(S.bal) +
             "</div>" +
             '<div class="stats"><div><small>Deposited</small><b>' +
@@ -1624,50 +1900,158 @@
             "</small></span></button>"
           );
         }
+
+        function refLink() {
+          return (
+            location.origin +
+            location.pathname.replace(/dashboard\.html$/, "") +
+            "?ref=" +
+            user.id.slice(0, 8)
+          );
+        }
+        function homeView() {
+          var B = [
+            [
+              "REFERRAL REWARDS",
+              "Earn " + naira(100) + " per friend",
+              "Share your link. You earn when a friend makes a first deposit.",
+              "Invite friends",
+              "go:refer",
+              "b1",
+            ],
+            [
+              "DEPOSIT",
+              "Fund your wallet fast",
+              "Pay by bank transfer and your wallet is credited.",
+              "Deposit now",
+              "dep",
+              "b2",
+            ],
+            [
+              "DAILY TASKS",
+              "Complete daily tasks",
+              "Earn cash every day with simple tasks.",
+              "Start tasks",
+              "go:task",
+              "b3",
+            ],
+          ];
+          return (
+            '<div class="top"><button class="av" data-act="prof" aria-label="Profile">' +
+            esc(firstName().charAt(0).toUpperCase()) +
+            "</button><div><small>Welcome back</small><b>" +
+            esc(firstName()) +
+            '</b></div><span class="tier">Starter</span><button class="bell" data-act="bell" aria-label="Notifications">' +
+            ic("bell") +
+            "</button></div>" +
+            balCard() +
+            '<div style="margin-top:18px"><div class="car">' +
+            B.map(function (b) {
+              return (
+                '<div class="bn ' +
+                b[5] +
+                '"><small>' +
+                b[0] +
+                "</small><h3>" +
+                b[1] +
+                "</h3><p>" +
+                b[2] +
+                '</p><button data-act="' +
+                b[4] +
+                '">' +
+                b[3] +
+                "</button></div>"
+              );
+            }).join("") +
+            '</div><div class="dots"><i class="on"></i><i></i><i></i></div></div>' +
+            '<div class="h2">Quick actions</div><div class="qa">' +
+            [
+              ["dep", "Deposit", "dep"],
+              ["wd", "Withdraw", "wd"],
+              ["task", "Tasks", "go:task"],
+              ["games", "Games", "go:games"],
+              ["refer", "Refer", "go:refer"],
+              ["hist", "History", "go:wallet"],
+            ]
+              .map(function (q) {
+                return (
+                  '<button data-act="' +
+                  q[2] +
+                  '"><i>' +
+                  ic(q[0]) +
+                  "</i>" +
+                  q[1] +
+                  "</button>"
+                );
+              })
+              .join("") +
+            "</div>" +
+            '<div class="h2">Earn more</div><div class="em"><button data-act="sp">' +
+            ic("task") +
+            "Sponsored tasks<small>Up to " +
+            naira(400) +
+            ' each</small></button><button data-act="go:task">' +
+            ic("task") +
+            "Daily check-in<small>" +
+            naira(20) +
+            ' every day</small></button><button data-act="go:games">' +
+            ic("games") +
+            "Play Ludo<small>Stakes from " +
+            naira(500) +
+            "</small></button></div>" +
+            '<div class="h2">Recent activity <button data-act="go:wallet">See all</button></div><div class="g">' +
+            txRows(S.tx.slice(0, 4)) +
+            "</div>" +
+            '<div class="h2">Refer and earn</div><div class="g"><div class="kv" style="padding-top:0"><span>Your link</span><b style="font-size:.74rem">' +
+            esc(refLink()) +
+            '</b><button data-act="copy" data-v="' +
+            esc(refLink()) +
+            '" aria-label="Copy link">' +
+            ic("copy") +
+            '</button></div><p class="note" style="margin-top:0">Earn ' +
+            naira(100) +
+            " for every friend who joins and deposits.</p></div>"
+          );
+        }
+        function countTo(el, from, to) {
+          var t0 = performance.now(),
+            dur = 800;
+          (function step(t) {
+            var k = Math.min(1, (t - t0) / dur),
+              e = 1 - Math.pow(1 - k, 3);
+            el.textContent = naira(Math.round(from + (to - from) * e));
+            if (k < 1) requestAnimationFrame(step);
+          })(t0);
+        }
+        function afterRender() {
+          var el = $(".amt");
+          if (el && el.dataset.v !== undefined && !S.hide) {
+            var to = Number(el.dataset.v);
+            if (shown !== to) countTo(el, shown, to);
+            shown = to;
+          }
+          clearInterval(cTimer);
+          var c = $(".car");
+          if (c) {
+            var ds = $$(".dots i");
+            c.addEventListener("scroll", function () {
+              var i = Math.round(c.scrollLeft / c.clientWidth);
+              ds.forEach(function (x, j) {
+                x.classList.toggle("on", j === i);
+              });
+            });
+            cTimer = setInterval(function () {
+              var n =
+                (Math.round(c.scrollLeft / c.clientWidth) + 1) % ds.length;
+              c.scrollTo({ left: n * c.clientWidth, behavior: "smooth" });
+            }, 4200);
+          }
+        }
         function render() {
           if (!S) return;
           var v = "";
           if (tab === "home") {
-            v =
-              '<div class="top"><button class="av" data-act="prof" aria-label="Profile">' +
-              esc(firstName().charAt(0).toUpperCase()) +
-              "</button><div><small>Welcome back</small><b>" +
-              esc(firstName()) +
-              "</b></div></div>" +
-              balCard() +
-              '<div class="h2">Quick actions</div><div class="qa">' +
-              [
-                ["dep", "Deposit", "dep"],
-                ["wd", "Withdraw", "wd"],
-                ["task", "Tasks", "go:task"],
-                ["games", "Games", "go:games"],
-                ["refer", "Refer", "go:refer"],
-                ["hist", "History", "go:wallet"],
-              ]
-                .map(function (q) {
-                  return (
-                    '<button data-act="' +
-                    q[2] +
-                    '"><i>' +
-                    ic(q[0]) +
-                    "</i>" +
-                    q[1] +
-                    "</button>"
-                  );
-                })
-                .join("") +
-              "</div>" +
-              '<div class="h2">Featured</div><div class="g feat" data-act="go:games"><div><h3>Play Ludo. Earn. Repeat.</h3><p>Challenge a player at your stake and the winner takes the pot.</p><span class="chip">Stakes from ' +
-              naira(500) +
-              "</span></div>" +
-              ic("games").replace(
-                'class="ic"',
-                'class="ic" style="width:44px;height:44px;color:#7f95ff"',
-              ) +
-              "</div>" +
-              '<div class="h2">Recent activity <button data-act="go:wallet">See all</button></div><div class="g">' +
-              txRows(S.tx.slice(0, 4)) +
-              "</div>";
+            v = homeView();
           } else if (tab === "task") {
             var list = seg === "normal" ? NORMAL : SPONSORED;
             v =
@@ -1726,7 +2110,10 @@
                 })
                 .join("");
           }
-          $("#view").innerHTML = v;
+          $("#view").innerHTML =
+            '<div class="pg' + (anim ? " in" : "") + '">' + v + "</div>";
+          anim = false;
+          afterRender();
           $("#nav").innerHTML = [
             ["home", "Home"],
             ["task", "Task"],
@@ -1882,11 +2269,13 @@
             id = b.dataset.id;
           if (a.indexOf("go:") === 0) {
             tab = a.slice(3);
+            anim = true;
             closeSheet();
             render();
             window.scrollTo(0, 0);
           } else if (a.indexOf("seg:") === 0) {
             seg = a.slice(4);
+            anim = true;
             render();
           } else if (a === "hide") {
             S.hide = !S.hide;
@@ -1989,6 +2378,16 @@
                   })
                   .join("") +
                 '</div><p class="note">Live matchmaking opens soon. Your balance is safe until then.</p><button class="btn ghost" data-act="close">Close</button>',
+            );
+          else if (a === "sp") {
+            seg = "sponsored";
+            tab = "task";
+            anim = true;
+            render();
+            window.scrollTo(0, 0);
+          } else if (a === "bell")
+            openSheet(
+              '<h2>Notifications</h2><p class="empty" style="padding:26px 0">You are all caught up.</p>',
             );
           else if (a === "prof")
             openSheet(
