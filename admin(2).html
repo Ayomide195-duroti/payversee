@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Payversee Admin</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #050914;
+        --card: #101b33;
+        --line: #263858;
+        --blue: #5476ff;
+        --txt: #f4f6ff;
+        --muted: #9ba9c8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--txt);
+        font:
+          15px Arial,
+          sans-serif;
+        padding: 22px;
+      }
+      .wrap {
+        max-width: 1050px;
+        margin: auto;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px;
+        margin: 14px 0;
+      }
+      input,
+      select,
+      button {
+        font: inherit;
+        border-radius: 9px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        background: #0b1428;
+        color: var(--txt);
+      }
+      button {
+        background: var(--blue);
+        border: 0;
+        font-weight: 700;
+        cursor: pointer;
+        margin: 4px;
+      }
+      button.secondary {
+        background: #263858;
+      }
+      h1,
+      h2 {
+        margin: 4px 0 14px;
+      }
+      .muted,
+      small {
+        color: var(--muted);
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+      .item {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .hidden {
+        display: none;
+      }
+      .status {
+        padding: 8px 0;
+        color: #a8bcff;
+      }
+      label {
+        display: block;
+        margin: 10px 0 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>Payversee Admin</h1>
+      <p class="muted">
+        Manual finance operations. Admin access is verified against the
+        admin_users table.
+      </p>
+      <section id="login" class="card">
+        <h2>Admin sign in</h2>
+        <label>Email</label
+        ><input id="email" type="email" autocomplete="username" /><label
+          >Password</label
+        ><input id="password" type="password" autocomplete="current-password" />
+        <div>
+          <button id="signIn">Sign in</button
+          ><button class="secondary" id="reset">Send password recovery</button>
+        </div>
+        <p id="loginMsg" class="status"></p>
+      </section>
+      <section id="panel" class="hidden">
+        <div class="card">
+          <div class="row">
+            <h2>Withdrawal controls</h2>
+            <button class="secondary" id="refresh">Refresh</button>
+          </div>
+          <p class="muted">
+            Each wallet is controlled independently. Disabling a wallet blocks
+            new requests server-side. Existing requests remain reviewable.
+          </p>
+          <div id="switches"></div>
+        </div>
+        <div class="card">
+          <h2>Pending withdrawals</h2>
+          <div id="withdrawals"></div>
+        </div>
+        <div class="card">
+          <h2>Pending deposits</h2>
+          <div id="deposits"></div>
+        </div>
+        <button class="secondary" id="logout">Sign out</button>
+      </section>
+      <p id="globalMsg" class="status"></p>
+    </main>
+    <script>
+      const URL = "https://squepezrpzjypviyxfmb.supabase.co";
+      const KEY = "sb_publishable_qz3SFyxYTiAvaDPWLnyRRg_6FfO7BuP";
+      const db = supabase.createClient(URL, KEY);
+      const $ = (s) => document.querySelector(s);
+      const wallets = [
+        ["deposit", "Deposit"],
+        ["referral", "Referral"],
+        ["social", "Social Media"],
+        ["earnings", "Earnings"],
+        ["task", "Task"],
+      ];
+      function msg(s) {
+        $("#globalMsg").textContent = s;
+      }
+      async function check() {
+        let {
+          data: { session },
+        } = await db.auth.getSession();
+        if (!session) {
+          $("#login").classList.remove("hidden");
+          $("#panel").classList.add("hidden");
+          return;
+        }
+        let r = await db
+          .from("admin_users")
+          .select("user_id")
+          .eq("user_id", session.user.id)
+          .maybeSingle();
+        if (!r.data) {
+          await db.auth.signOut();
+          msg("This account is not authorised as an administrator.");
+          return;
+        }
+        $("#login").classList.add("hidden");
+        $("#panel").classList.remove("hidden");
+        await load();
+      }
+      async function load() {
+        msg("Loading…");
+        let { data: s, error: e } = await db
+          .from("platform_settings")
+          .select("setting_key,setting_value");
+        if (e) {
+          msg(e.message);
+          return;
+        }
+        let map = Object.fromEntries(
+          (s || []).map((x) => [x.setting_key, x.setting_value]),
+        );
+        $("#switches").innerHTML =
+          wallets
+            .map(
+              ([k, n]) =>
+                `<div class="row item"><b>${n} withdrawals</b><label><input type="checkbox" data-wallet="${k}" ${map["withdrawals_" + k + "_enabled"] === true ? "checked" : ""}> Enabled</label></div>`,
+            )
+            .join("") +
+          `<div class="row item"><b>All manual withdrawals</b><label><input type="checkbox" data-wallet="all" ${map.manual_withdrawals_enabled === true ? "checked" : ""}> Enabled</label></div>`;
+        $("#switches")
+          .querySelectorAll("input")
+          .forEach(
+            (x) =>
+              (x.onchange = async () => {
+                x.disabled = true;
+                let { error } = await db.rpc("admin_set_withdrawal_switch", {
+                  p_wallet_type: x.dataset.wallet,
+                  p_enabled: x.checked,
+                });
+                x.disabled = false;
+                if (error) {
+                  x.checked = !x.checked;
+                  msg(error.message);
+                } else msg("Withdrawal setting saved.");
+              }),
+          );
+        let w = await db
+          .from("withdrawal_requests")
+          .select("*")
+          .in("status", ["pending", "approved"])
+          .order("created_at", { ascending: true });
+        $("#withdrawals").innerHTML = w.error
+          ? `<p>${w.error.message}</p>`
+          : (w.data || [])
+              .map(
+                (x) =>
+                  `<div class="item"><b>₦${Number(x.amount).toLocaleString()} · ${x.wallet_type}</b><p>${x.bank_name} · ${x.account_number} · ${x.account_name}</p><small>${x.id} · ${x.status}</small><div><button data-w="${x.id}" data-d="approved">Approve</button><button data-w="${x.id}" data-d="paid">Mark paid</button><button class="secondary" data-w="${x.id}" data-d="rejected">Reject and refund</button></div></div>`,
+              )
+              .join("") || '<p class="muted">No open withdrawals.</p>';
+        let d = await db
+          .from("deposit_requests")
+          .select("*")
+          .eq("status", "pending")
+          .order("created_at");
+        $("#deposits").innerHTML = d.error
+          ? `<p>${d.error.message}</p>`
+          : (d.data || [])
+              .map(
+                (x) =>
+                  `<div class="item"><b>₦${Number(x.amount).toLocaleString()}</b><p>${x.payment_reference || "No reference"} · ${x.provider || "Manual review"}</p><small>${x.id}</small><div><button data-dep="${x.id}" data-d="approved">Approve</button><button class="secondary" data-dep="${x.id}" data-d="rejected">Reject</button></div></div>`,
+              )
+              .join("") || '<p class="muted">No pending deposits.</p>';
+        msg("Admin data refreshed.");
+      }
+      document.addEventListener("click", async (e) => {
+        let b = e.target.closest("button");
+        if (!b) return;
+        if (b.dataset.w) {
+          let ref = "";
+          if (b.dataset.d === "paid") {
+            ref = prompt("Enter the bank transfer/payment reference:");
+            if (!ref) return;
+          }
+          let { error } = await db.rpc("admin_review_withdrawal", {
+            p_request_id: b.dataset.w,
+            p_decision: b.dataset.d,
+            p_note: null,
+            p_payment_reference: ref || null,
+          });
+          if (error) msg(error.message);
+          else {
+            msg("Withdrawal updated.");
+            load();
+          }
+        }
+        if (b.dataset.dep) {
+          let { error } = await db.rpc("admin_review_deposit", {
+            p_request_id: b.dataset.dep,
+            p_decision: b.dataset.d,
+            p_note: null,
+          });
+          if (error) msg(error.message);
+          else {
+            msg("Deposit updated.");
+            load();
+          }
+        }
+      });
+      $("#signIn").onclick = async () => {
+        let { error } = await db.auth.signInWithPassword({
+          email: $("#email").value,
+          password: $("#password").value,
+        });
+        $("#loginMsg").textContent = error ? error.message : "Signed in.";
+        if (!error) check();
+      };
+      $("#reset").onclick = async () => {
+        let { error } = await db.auth.resetPasswordForEmail($("#email").value, {
+          redirectTo: location.origin + location.pathname,
+        });
+        $("#loginMsg").textContent = error
+          ? error.message
+          : "Recovery email requested.";
+      };
+      $("#refresh").onclick = load;
+      $("#logout").onclick = async () => {
+        await db.auth.signOut();
+        check();
+      };
+      db.auth.onAuthStateChange(() => check());
+      check();
+    </script>
+  </body>
+</html>

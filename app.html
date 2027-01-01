@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#050914" />
+    <title>Payversee | Account</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+      :root {
+        --bg: #050914;
+        --panel: #0c1730;
+        --panel2: #101e3b;
+        --line: #23375d;
+        --blue: #5275ff;
+        --text: #f4f6ff;
+        --muted: #91a1c5;
+        --green: #43d6a0;
+        --gold: #e9bb55;
+        --silver: #b9c4d7;
+        --bronze: #c58b60;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 80% -20%, #172b5b 0, transparent 45%),
+          var(--bg);
+        color: var(--text);
+        font:
+          15px Montserrat,
+          Arial,
+          sans-serif;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: 0;
+      }
+      .shell {
+        max-width: 1100px;
+        margin: auto;
+        padding: 18px;
+      }
+      .head {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: #050914ef;
+        padding: 10px 0;
+      }
+      .brand {
+        font-size: 21px;
+        font-weight: 900;
+        letter-spacing: 0.3px;
+        flex: 1;
+      }
+      .brand span {
+        color: #7190ff;
+      }
+      .iconbtn {
+        background: #142342;
+        border: 1px solid var(--line);
+        color: white;
+        border-radius: 12px;
+        padding: 11px 13px;
+        font-size: 19px;
+      }
+      .mini {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .drawer {
+        display: none;
+        background: #0a142a;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 10px;
+        margin: 8px 0 18px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .drawer.open {
+        display: grid;
+      }
+      .drawer button {
+        padding: 13px;
+        text-align: left;
+        background: #101e3b;
+        color: white;
+        border-radius: 10px;
+      }
+      .profile {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #243c7b;
+        font-weight: 800;
+      }
+      .hero {
+        background: linear-gradient(120deg, #14285a, #0d1730 72%);
+        border: 1px solid #2c4783;
+        border-radius: 22px;
+        padding: 22px;
+        margin: 14px 0;
+      }
+      .hero h1 {
+        margin: 8px 0;
+        font-size: clamp(24px, 4vw, 34px);
+      }
+      .hero p {
+        color: #c3cdec;
+        max-width: 650px;
+        line-height: 1.6;
+      }
+      .total {
+        font-size: clamp(28px, 5vw, 40px);
+        font-weight: 900;
+        margin: 10px 0 16px;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        padding: 12px 17px;
+        border-radius: 11px;
+        background: var(--blue);
+        color: white;
+        font-weight: 800;
+      }
+      .btn.secondary {
+        background: #1a2c50;
+        border: 1px solid #344a73;
+      }
+      .btn.ghost {
+        background: transparent;
+        border: 1px solid var(--line);
+        color: white;
+      }
+      .section {
+        margin: 24px 0;
+      }
+      .sectionhead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .sectionhead h2 {
+        font-size: 19px;
+        margin: 0;
+      }
+      .wallets {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+        gap: 12px;
+      }
+      .wallet {
+        background: linear-gradient(145deg, #101f3d, #0b1428);
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        padding: 17px;
+        min-height: 118px;
+        animation: floatin 0.45s ease both;
+      }
+      .wallet:nth-child(2) {
+        animation-delay: 0.05s;
+      }
+      .wallet:nth-child(3) {
+        animation-delay: 0.1s;
+      }
+      .wallet:nth-child(4) {
+        animation-delay: 0.15s;
+      }
+      .wallet:nth-child(5) {
+        animation-delay: 0.2s;
+      }
+      @keyframes floatin {
+        from {
+          opacity: 0;
+          transform: translateY(13px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .wallet b {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+      .wallet strong {
+        font-size: 21px;
+      }
+      .wallet.deposit {
+        border-top: 3px solid #5886ff;
+      }
+      .wallet.referral {
+        border-top: 3px solid #a27aff;
+      }
+      .wallet.social {
+        border-top: 3px solid #e5a64e;
+      }
+      .wallet.earnings {
+        border-top: 3px solid #40c9ad;
+      }
+      .wallet.task {
+        border-top: 3px solid #d978b0;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        padding: 17px;
+        margin: 10px 0;
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 12px;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .muted {
+        color: var(--muted);
+        line-height: 1.55;
+      }
+      .pill {
+        font-size: 11px;
+        padding: 5px 9px;
+        border-radius: 30px;
+        background: #20365f;
+        color: #c8d5ff;
+      }
+      .tier-free {
+        color: #b7c2d5;
+      }
+      .tier-starter {
+        color: #5ca6ff;
+      }
+      .tier-bronze {
+        color: #cd946b;
+      }
+      .tier-silver {
+        color: #d2d9e6;
+      }
+      .tier-gold {
+        color: #f0c65f;
+      }
+      .task {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .task:last-child {
+        border: 0;
+      }
+      .field {
+        margin: 12px 0;
+      }
+      .field label {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        margin-bottom: 6px;
+      }
+      .field input,
+      .field select {
+        width: 100%;
+        padding: 13px;
+        background: #071126;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        color: white;
+      }
+      .status {
+        padding: 12px;
+        border-radius: 10px;
+        background: #132449;
+        color: #d5e0ff;
+        margin: 12px 0;
+      }
+      .error {
+        background: #401d2a;
+        color: #ffd2db;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .leader {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .rank {
+        font-weight: 900;
+        width: 28px;
+      }
+      .rank.gold {
+        color: var(--gold);
+      }
+      .rank.silver {
+        color: var(--silver);
+      }
+      .rank.bronze {
+        color: var(--bronze);
+      }
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: #000b;
+        display: none;
+        align-items: end;
+        justify-content: center;
+        z-index: 20;
+      }
+      .modal.show {
+        display: flex;
+      }
+      .sheet {
+        background: #0b1730;
+        border: 1px solid var(--line);
+        border-radius: 20px 20px 0 0;
+        padding: 22px;
+        width: min(100%, 560px);
+        max-height: 90vh;
+        overflow: auto;
+      }
+      .sheet h2 {
+        margin-top: 0;
+      }
+      .close {
+        float: right;
+        background: #1a2b4e;
+        color: white;
+        border-radius: 8px;
+        padding: 8px 12px;
+      }
+      .footer {
+        color: #66789f;
+        text-align: center;
+        font-size: 11px;
+        padding: 30px 0;
+      }
+      .notice {
+        border-left: 3px solid var(--gold);
+        padding: 10px 13px;
+        background: #211d18;
+        color: #e9d9b9;
+        border-radius: 8px;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      @media (min-width: 760px) {
+        .shell {
+          padding: 22px 28px;
+        }
+        .hero {
+          padding: 28px;
+        }
+        .modal {
+          align-items: center;
+        }
+        .sheet {
+          border-radius: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="head">
+        <button class="iconbtn" id="menu" aria-label="Open menu">☰</button>
+        <div class="brand">
+          Payversee<span>.</span>
+          <div class="mini">PLAY · EARN · GROW</div>
+        </div>
+        <div class="profile"><div class="avatar" id="initial">P</div></div>
+      </header>
+      <nav class="drawer" id="drawer">
+        <button data-page="home">⌂ Home</button
+        ><button data-page="wallet">▣ Wallet</button
+        ><button data-page="task">✓ Tasks</button
+        ><button data-page="refer">♧ Referrals</button
+        ><button data-page="social">◉ Social promotions</button
+        ><button data-page="games">✦ Games</button
+        ><button data-page="courses">▤ Courses</button
+        ><button data-page="market">▣ Marketplace</button
+        ><button data-page="settings">⚙ Settings</button>
+      </nav>
+      <div id="app"><div class="card">Loading your secure account…</div></div>
+      <div class="footer">Payversee · Secure account activity</div>
+    </main>
+    <div class="modal" id="modal">
+      <div class="sheet">
+        <button class="close" id="close">Close</button>
+        <div id="sheetBody"></div>
+      </div>
+    </div>
+    <script>
+      (() => {
+        "use strict";
+        const URL = "https://squepezrpzjypviyxfmb.supabase.co",
+          KEY = "sb_publishable_qz3SFyxYTiAvaDPWLnyRRg_6FfO7BuP";
+        const db = supabase.createClient(URL, KEY);
+        const $ = (s) => document.querySelector(s);
+        const money = (n) =>
+          "₦" +
+          Number(n || 0).toLocaleString("en-NG", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          });
+        const names = {
+          deposit: "Deposit Balance",
+          referral: "Referral Balance",
+          social: "Social Media Balance",
+          earnings: "Earnings Balance",
+          task: "Task Balance",
+        };
+        let user,
+          profile = {},
+          balances = {},
+          settings = {},
+          page = "home",
+          transactions = [],
+          tasks = [],
+          leaderboard = [],
+          onboarding = {};
+        function notice(s, err = false) {
+          $("#app").insertAdjacentHTML(
+            "afterbegin",
+            `<div class="status ${err ? "error" : ""}">${s}</div>`,
+          );
+        }
+        function modal(html) {
+          $("#sheetBody").innerHTML = html;
+          $("#modal").classList.add("show");
+        }
+        function total() {
+          return Object.values(balances).reduce(
+            (a, x) => a + Number(x || 0),
+            0,
+          );
+        }
+        function tier() {
+          let t = profile.subscription_tier || "free";
+          return t[0].toUpperCase() + t.slice(1);
+        }
+        function canTasks() {
+          return ["starter", "bronze", "silver", "gold"].includes(
+            profile.subscription_tier,
+          );
+        }
+        function canGames() {
+          return ["bronze", "silver", "gold"].includes(
+            profile.subscription_tier,
+          );
+        }
+        function canShop() {
+          return ["silver", "gold"].includes(profile.subscription_tier);
+        }
+        function fmtDate(s) {
+          return new Date(s).toLocaleString("en-NG", {
+            dateStyle: "medium",
+            timeStyle: "short",
+          });
+        }
+        async function refresh() {
+          const [p, w, t, tx, s, l, o] = await Promise.all([
+            db
+              .from("user_profiles")
+              .select("*")
+              .eq("user_id", user.id)
+              .single(),
+            db
+              .from("wallet_balances")
+              .select("wallet_type,balance")
+              .eq("user_id", user.id),
+            db
+              .from("platform_tasks")
+              .select("*")
+              .eq("active", true)
+              .order("created_at"),
+            db
+              .from("wallet_transactions")
+              .select("*")
+              .eq("user_id", user.id)
+              .order("created_at", { ascending: false })
+              .limit(30),
+            db.from("platform_settings").select("setting_key,setting_value"),
+            db
+              .from("weekly_referral_leaderboard")
+              .select("*")
+              .order("referral_count", { ascending: false })
+              .limit(20),
+            db
+              .from("user_onboarding")
+              .select("*")
+              .eq("user_id", user.id)
+              .maybeSingle(),
+          ]);
+          for (const r of [p, w, t, tx, s, l, o]) if (r.error) throw r.error;
+          if (!p.data)
+            throw new Error(
+              "Your account profile was not created. Contact support before using this account.",
+            );
+          profile = p.data;
+          balances = {};
+          (w.data || []).forEach(
+            (x) => (balances[x.wallet_type] = Number(x.balance)),
+          );
+          transactions = tx.data || [];
+          tasks = t.data || [];
+          settings = Object.fromEntries(
+            (s.data || []).map((x) => [x.setting_key, x.setting_value]),
+          );
+          leaderboard = l.data || [];
+          onboarding = o.data || {};
+          $("#initial").textContent = (profile.full_name || user.email || "P")
+            .trim()[0]
+            .toUpperCase();
+          render();
+          if (!onboarding.completed_at && !onboarding.skipped_at)
+            showOnboarding(0);
+        }
+        function walletCards() {
+          return `<div class="wallets">${Object.keys(names)
+            .map(
+              (k) =>
+                `<div class="wallet ${k}"><b>${names[k]}</b><strong>${money(balances[k])}</strong></div>`,
+            )
+            .join("")}</div>`;
+        }
+        function header() {
+          return `<div class="hero"><span class="pill">${tier()} PLAN</span><h1>Welcome back, ${(profile.full_name || "there").split(" ")[0]}.</h1><p>Your Payversee account at a glance. Your total accumulated balance is shown here. Each wallet remains separate for withdrawals and transaction history.</p><div class="mini">TOTAL ACCUMULATED BALANCE</div><div class="total">${money(total())}</div><div class="actions"><button class="btn" data-action="deposit">＋ Deposit</button><button class="btn secondary" data-action="withdraw">↗ Withdraw</button></div></div>`;
+        }
+        function txList() {
+          return (
+            transactions
+              .slice(0, 7)
+              .map(
+                (x) =>
+                  `<div class="leader"><div><b>${x.description || x.transaction_type}</b><div class="mini">${fmtDate(x.created_at)} · ${x.wallet_type}</div></div><b>${money(x.amount)}</b></div>`,
+              )
+              .join("") || '<p class="muted">No transactions yet.</p>'
+          );
+        }
+        function home() {
+          return `${header()}<section class="section"><div class="sectionhead"><h2>Your wallets</h2><button class="btn ghost" data-page="wallet">View history</button></div>${walletCards()}</section><div class="grid2"><section class="card"><h2>Membership</h2><h3 class="tier-${profile.subscription_tier}">${tier()} Plan</h3><p class="muted">${profile.subscription_expires_at ? "Expires " + fmtDate(profile.subscription_expires_at) : "Choose a plan to unlock more features."}</p><button class="btn secondary" data-page="settings">Account settings</button></section><section class="card"><h2>Get started</h2><p class="muted">Explore tasks, invite eligible friends and build your rewards.</p><div class="actions"><button class="btn" data-page="task">View tasks</button><button class="btn secondary" data-page="refer">Referrals</button></div></section></div><section class="section card"><div class="sectionhead"><h2>Recent activity</h2><button class="btn ghost" data-page="wallet">See all</button></div>${txList()}</section><section class="section card"><h2>Weekly leadership</h2>${
+            leaderboard
+              .slice(0, 5)
+              .map(
+                (x, i) =>
+                  `<div class="leader"><span><b class="rank ${i === 0 ? "gold" : i === 1 ? "silver" : i === 2 ? "bronze" : ""}">#${i + 1}</b> ${x.username || "Member"}</span><span>${x.referral_count || 0} referrals · ${money(x.total_earned)}</span></div>`,
+              )
+              .join("") ||
+            '<p class="muted">The weekly leaderboard will appear when eligible referral data is available.</p>'
+          }</section>`;
+        }
+        function wallet() {
+          return `<div class="sectionhead"><h2>Your wallets</h2><span class="pill">Manual withdrawals</span></div>${walletCards()}<div class="card"><h2>Wallet history</h2><p class="muted">Every wallet has its own transaction history. Select a wallet to filter.</p><select id="txFilter" class="field" style="width:100%;padding:12px;background:#071126;color:white;border:1px solid var(--line);border-radius:10px"><option value="all">All wallets</option>${Object.keys(
+            names,
+          )
+            .map((k) => `<option value="${k}">${names[k]}</option>`)
+            .join("")}</select><div id="txList">${txList()}</div></div>`;
+        }
+        function task() {
+          if (!canTasks())
+            return `<div class="card"><h2>Activate your account</h2><p class="muted">Tasks are available from the Starter plan. Choose a subscription tier to activate your account and unlock earning activities.</p><button class="btn" data-action="plans">Choose a plan</button></div>`;
+          return `<div class="card"><h2>Tasks</h2><p class="muted">Your approved task rewards are credited to Task Balance. Rewards and daily limits are enforced by the server.</p><div class="notice">Move up a tier to unlock higher task earning limits and more platform features. Current tier: ${tier()}. Plan pricing and reward rates are configured by Payversee administrators.</div><button class="btn secondary" data-action="plans">Explore higher tiers</button>${tasks.map((t) => `<div class="task"><div class="row"><b>${t.title}</b><span class="pill">${profile.subscription_tier} reward configured</span></div><p class="muted">${t.description || ""}</p><button class="btn secondary" data-task="${t.id}">Submit task</button></div>`).join("") || '<p class="muted">No active tasks right now.</p>'}</div>`;
+        }
+        function referrals() {
+          return `<div class="card"><h2>Your referrals</h2>${profile.subscription_tier === "free" ? '<p class="notice">Referral tracking and commissions are not active on the Free plan. You may share your code, but clicks, registrations and commissions are not tracked.</p>' : '<p class="muted">Eligible paid-plan referrals and commissions will appear here.</p>'}<p class="mini">Your referral code</p><h2>${profile.referral_code || "Not assigned"}</h2><button class="btn" data-action="copyref">Copy referral code</button></div><div class="card"><h2>Top 20 weekly referrers</h2>${leaderboard.map((x, i) => `<div class="leader"><span><b class="rank ${i === 0 ? "gold" : i === 1 ? "silver" : i === 2 ? "bronze" : ""}">#${i + 1}</b> ${x.username || "Member"}</span><span>${x.referral_count || 0} referrals · ${money(x.total_earned)}</span></div>`).join("") || '<p class="muted">No leaderboard entries yet.</p>'}</div>`;
+        }
+        function settingsPage() {
+          return `<div class="card"><h2>Settings</h2><div class="field"><label>Full name</label><input id="fullName" value="${profile.full_name || ""}"></div><div class="field"><label>Username</label><input id="username" value="${profile.username || ""}"></div><div class="field"><label>Phone</label><input id="phone" value="${profile.phone || ""}"></div><button class="btn" data-action="saveprofile">Save profile</button></div><div class="card"><h2>Bank details</h2><div class="field"><label>Bank name</label><input id="bankName" placeholder="Bank name"></div><div class="field"><label>Account number</label><input id="accountNo" maxlength="10" inputmode="numeric" placeholder="10 digits"></div><div class="field"><label>Account name</label><input id="accountName" placeholder="Account holder name"></div><button class="btn" data-action="savebank">Save bank details</button></div><div class="card"><h2>Transaction PIN</h2><p class="muted">Use a 4 to 6 digit PIN to authorise withdrawals.</p><input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="New PIN"><button class="btn secondary" data-action="savepin">Set PIN</button></div><div class="card"><h2>Security</h2><button class="btn ghost" data-action="resetpass">Send password reset email</button><button class="btn ghost" data-action="logout">Sign out</button></div>`;
+        }
+        function render() {
+          let html =
+            page === "home"
+              ? home()
+              : page === "wallet"
+                ? wallet()
+                : page === "task"
+                  ? task()
+                  : page === "refer"
+                    ? referrals()
+                    : page === "settings"
+                      ? settingsPage()
+                      : page === "market"
+                        ? `<div class="card"><span class="pill">COMING SOON</span><h2>Marketplace</h2><p class="muted">The marketplace is being prepared with buyer protection, escrow, seller verification and a dedicated dispute process. No purchases or listings are enabled yet.</p></div>`
+                        : page === "games"
+                          ? `<div class="card"><h2>Games</h2><p class="muted">Games will open after server-authoritative game sessions, fairness controls and wallet settlement are deployed.</p>${canGames() ? "Your plan is eligible for games once launch is enabled." : "Games unlock from Bronze plan."}</div>`
+                          : page === "courses"
+                            ? `<div class="card"><h2>Courses</h2><p class="muted">Courses are being prepared. Access starts from Bronze plan.</p></div>`
+                            : `<div class="card"><h2>Social media promotions</h2><p class="muted">Submit a campaign link for manual review. Approved rewards go to Social Media Balance.</p><p>Campaign submissions will be enabled in the next backend stage.</p></div>`;
+          $("#app").innerHTML = html;
+        }
+        function showOnboarding(step) {
+          const steps = [
+            [
+              "Welcome to Payversee",
+              "Your dashboard brings together your total balance, separate wallets and account activity.",
+            ],
+            [
+              "Understand your wallets",
+              "Deposits, referrals, social promotions, earnings and tasks are kept in five separate balances.",
+            ],
+            [
+              "Earn responsibly",
+              "Tasks, referrals and games have tier eligibility rules. Rewards are credited only after server-side approval.",
+            ],
+            [
+              "Withdraw securely",
+              "Withdrawals are manual for now. Add bank details and a transaction PIN in Settings.",
+            ],
+          ];
+          modal(
+            `<span class="pill">GETTING STARTED · ${step + 1} / ${steps.length}</span><h2>${steps[step][0]}</h2><p class="muted">${steps[step][1]}</p><div class="actions"><button class="btn" id="onNext">${step === steps.length - 1 ? "Finish" : "Continue"}</button><button class="btn ghost" id="onSkip">Skip</button></div>`,
+          );
+          $("#onNext").onclick = async () => {
+            if (step < steps.length - 1) showOnboarding(step + 1);
+            else {
+              await db.from("user_onboarding").upsert({
+                user_id: user.id,
+                completed_at: new Date().toISOString(),
+                skipped_at: null,
+              });
+              $("#modal").classList.remove("show");
+            }
+          };
+          $("#onSkip").onclick = async () => {
+            await db.from("user_onboarding").upsert({
+              user_id: user.id,
+              skipped_at: new Date().toISOString(),
+            });
+            $("#modal").classList.remove("show");
+          };
+        }
+        function openForm(type) {
+          if (type === "deposit") {
+            modal(
+              `<h2>Request a deposit</h2><p class="muted">Automatic deposits are not connected yet. Do not transfer to an account number displayed by an unverified page. Deposit requests will be enabled after a payment provider and webhook are configured.</p><div class="notice">Automatic deposits are currently disabled.</div>`,
+            );
+            return;
+          }
+          modal(
+            `<h2>Request manual withdrawal</h2><p class="muted">Withdrawals are processed manually by Payversee administrators. Select the wallet you want to withdraw from.</p><div class="field"><label>Wallet</label><select id="wType">${Object.keys(
+              names,
+            )
+              .map(
+                (k) =>
+                  `<option value="${k}">${names[k]} · ${money(balances[k])}</option>`,
+              )
+              .join(
+                "",
+              )}</select></div><div class="field"><label>Amount (minimum ₦1,000)</label><input id="wAmount" type="number" min="1000" step="1" placeholder="1000"></div><div class="field"><label>Transaction PIN</label><input id="wPin" type="password" inputmode="numeric" maxlength="6"></div><p class="mini">Your saved bank details will be used. Add or update them in Settings first.</p><button class="btn" id="sendWithdraw">Submit withdrawal request</button><div id="formMsg" class="status hidden"></div>`,
+          );
+          $("#sendWithdraw").onclick = async () => {
+            let b = $("#sendWithdraw");
+            b.disabled = true;
+            let { data, error } = await db.rpc("request_manual_withdrawal", {
+              p_wallet_type: $("#wType").value,
+              p_amount: Number($("#wAmount").value),
+              p_pin: $("#wPin").value,
+            });
+            let m = $("#formMsg");
+            m.classList.remove("hidden");
+            m.textContent = error
+              ? error.message
+              : "Request submitted. Your withdrawal is awaiting manual review.";
+            if (error) m.classList.add("error");
+            else {
+              await refresh();
+            }
+            b.disabled = false;
+          };
+        }
+        $("#menu").onclick = () => $("#drawer").classList.toggle("open");
+        $("#close").onclick = () => $("#modal").classList.remove("show");
+        $("#modal").onclick = (e) => {
+          if (e.target.id === "modal") $("#modal").classList.remove("show");
+        };
+        $("#drawer").onclick = (e) => {
+          let b = e.target.closest("[data-page]");
+          if (b) {
+            page = b.dataset.page;
+            $("#drawer").classList.remove("open");
+            render();
+          }
+        };
+        $("#app").onclick = async (e) => {
+          let p = e.target.closest("[data-page]"),
+            a = e.target.closest("[data-action]"),
+            taskBtn = e.target.closest("[data-task]");
+          if (p) {
+            page = p.dataset.page;
+            render();
+            return;
+          }
+          if (a) {
+            let act = a.dataset.action;
+            if (act === "withdraw" || act === "deposit") openForm(act);
+            if (act === "plans")
+              modal(
+                '<h2>Choose a subscription</h2><p class="muted">Plan prices and payment activation will be managed through the verified subscription backend. This checkout is not enabled yet.</p>',
+              );
+            if (act === "copyref") {
+              navigator.clipboard?.writeText(profile.referral_code || "");
+              notice(
+                "Referral code copied if clipboard permission is available.",
+              );
+            }
+            if (act === "saveprofile") {
+              let { error } = await db
+                .from("user_profiles")
+                .update({
+                  full_name: $("#fullName").value,
+                  username: $("#username").value,
+                  phone: $("#phone").value,
+                  updated_at: new Date().toISOString(),
+                })
+                .eq("user_id", user.id);
+              error
+                ? notice(error.message, true)
+                : (notice("Profile updated."), refresh());
+            }
+            if (act === "savebank") {
+              let { error } = await db.from("user_bank_accounts").upsert({
+                user_id: user.id,
+                bank_name: $("#bankName").value,
+                account_number: $("#accountNo").value,
+                account_name: $("#accountName").value,
+              });
+              error
+                ? notice(error.message, true)
+                : notice("Bank details saved.");
+            }
+            if (act === "savepin") {
+              let { error } = await db.rpc("set_my_transaction_pin", {
+                p_pin: $("#pin").value,
+              });
+              error
+                ? notice(error.message, true)
+                : notice("Transaction PIN updated.");
+            }
+            if (act === "resetpass") {
+              let { error } = await db.auth.resetPasswordForEmail(user.email, {
+                redirectTo: location.origin + location.pathname,
+              });
+              notice(
+                error ? error.message : "Password reset email requested.",
+                !!error,
+              );
+            }
+            if (act === "logout") {
+              await db.auth.signOut();
+              location.replace("index.html");
+            }
+          }
+          if (taskBtn) {
+            modal(
+              `<h2>Task submission</h2><p class="muted">Task completion and reward approval are not credited from the browser. Submit a proof URL for admin review in the task submission workflow, which is part of the next stage.</p><input id="proof" placeholder="Proof URL"><button class="btn" id="sendProof">Submit for review</button>`,
+            );
+          }
+        };
+        $("#app").addEventListener("change", (e) => {
+          if (e.target.id === "txFilter") {
+            let k = e.target.value;
+            $("#txList").innerHTML =
+              transactions
+                .filter((x) => k === "all" || x.wallet_type === k)
+                .map(
+                  (x) =>
+                    `<div class="leader"><div><b>${x.description || x.transaction_type}</b><div class="mini">${fmtDate(x.created_at)} · ${x.wallet_type}</div></div><b>${money(x.amount)}</b></div>`,
+                )
+                .join("") ||
+              '<p class="muted">No transactions for this wallet.</p>';
+          }
+        });
+        (async () => {
+          let {
+            data: { session },
+            error,
+          } = await db.auth.getSession();
+          if (error || !session) {
+            location.replace("index.html");
+            return;
+          }
+          user = session.user;
+          try {
+            await refresh();
+          } catch (e) {
+            $("#app").innerHTML =
+              `<div class="card"><h2>Account setup incomplete</h2><p class="muted">${e.message}</p><p class="muted">Run the Payversee financial foundation SQL migration in Supabase, then refresh this page.</p></div>`;
+          }
+        })();
+        db.auth.onAuthStateChange((event, session) => {
+          if (event === "SIGNED_OUT" || !session)
+            location.replace("index.html");
+        });
+      })();
+    </script>
+  </body>
+</html>
