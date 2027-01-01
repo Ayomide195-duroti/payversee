@@ -1,0 +1,2029 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#04060c" />
+    <title>Payversee | Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #04060c;
+        --navy: #0a1124;
+        --card: #0b1326;
+        --field: #0f1a33;
+        --line: #1c2a4a;
+        --blue: #5271ff;
+        --blue-hi: #6f89ff;
+        --blue-lo: #3f5af0;
+        --text: #f4f6ff;
+        --mute: #8d9ac0;
+        --danger: #ff8089;
+        --ok: #55d9a6;
+        --font:
+          "Montserrat", "Segoe UI", system-ui, -apple-system, Roboto, Arial,
+          sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        font-family: var(--font);
+        color: var(--text);
+        background:
+          radial-gradient(
+            120% 60% at 50% -10%,
+            #0f1b3d 0%,
+            rgba(15, 27, 61, 0) 60%
+          ),
+          var(--ink);
+        padding: max(20px, env(safe-area-inset-top)) 18px
+          max(24px, env(safe-area-inset-bottom));
+        position: relative;
+        overflow-x: hidden;
+      }
+      .lines {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        filter: drop-shadow(0 0 4px rgba(82, 113, 255, 0.55));
+      }
+      .rb path {
+        fill: none;
+        stroke-width: 1.8;
+        vector-effect: non-scaling-stroke;
+      }
+      .rb.a {
+        animation: driftA 26s ease-in-out infinite alternate;
+      }
+      .rb.b {
+        animation: driftB 32s ease-in-out infinite alternate;
+      }
+      @keyframes driftA {
+        from {
+          transform: translate3d(0, 0, 0);
+        }
+        to {
+          transform: translate3d(18px, 14px, 0);
+        }
+      }
+      @keyframes driftB {
+        from {
+          transform: translate3d(0, 0, 0);
+        }
+        to {
+          transform: translate3d(-16px, -12px, 0);
+        }
+      }
+      .glow {
+        position: fixed;
+        pointer-events: none;
+        z-index: 0;
+        border-radius: 50%;
+        filter: blur(70px);
+      }
+      .glow.g1 {
+        width: 420px;
+        height: 420px;
+        top: -140px;
+        right: -140px;
+        background: radial-gradient(
+          circle,
+          rgba(82, 113, 255, 0.34),
+          rgba(82, 113, 255, 0) 70%
+        );
+      }
+      .glow.g2 {
+        width: 460px;
+        height: 460px;
+        bottom: -180px;
+        left: -170px;
+        background: radial-gradient(
+          circle,
+          rgba(63, 90, 240, 0.26),
+          rgba(63, 90, 240, 0) 70%
+        );
+      }
+      .vignette {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background: radial-gradient(
+          120% 90% at 50% 45%,
+          rgba(4, 6, 12, 0) 40%,
+          rgba(4, 6, 12, 0.3) 100%
+        );
+      }
+      .wrap {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 430px;
+        margin: 0 auto;
+      }
+
+      .brand {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 30px 0 26px;
+      }
+      .brand img {
+        width: min(250px, 66vw);
+        height: auto;
+        display: block;
+        filter: drop-shadow(0 0 26px rgba(82, 113, 255, 0.35));
+      }
+      .brand p {
+        margin-top: 12px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        color: #8c9bd0;
+        padding-left: 0.34em;
+      }
+
+      .card {
+        position: relative;
+        background: linear-gradient(
+          165deg,
+          rgba(24, 38, 78, 0.5) 0%,
+          rgba(9, 15, 33, 0.68) 62%
+        );
+        -webkit-backdrop-filter: blur(20px) saturate(140%);
+        backdrop-filter: blur(20px) saturate(140%);
+        border: 1px solid rgba(132, 156, 255, 0.17);
+        border-radius: 28px;
+        padding: 30px 22px 26px;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.07),
+          0 50px 90px -45px rgba(0, 0, 0, 0.95),
+          0 0 0 1px rgba(0, 0, 0, 0.35);
+      }
+      .card::before {
+        content: "";
+        position: absolute;
+        left: 12%;
+        right: 12%;
+        top: -1px;
+        height: 1px;
+        pointer-events: none;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(150, 172, 255, 0.75),
+          transparent
+        );
+      }
+      h1:focus,
+      h1:focus-visible {
+        outline: none;
+      }
+      h1 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        outline: none;
+      }
+      .sub {
+        margin-top: 8px;
+        color: #97a5cf;
+        font-size: 0.92rem;
+        line-height: 1.55;
+      }
+
+      form {
+        margin-top: 22px;
+        display: grid;
+        gap: 15px;
+      }
+      .field label {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: #c9d2ee;
+        margin-bottom: 7px;
+      }
+      .input {
+        position: relative;
+        display: flex;
+        align-items: center;
+        background: rgba(7, 12, 28, 0.62);
+        border: 1px solid rgba(124, 148, 255, 0.16);
+        border-radius: 15px;
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+        transition:
+          border-color 0.15s,
+          box-shadow 0.15s,
+          background 0.15s;
+      }
+      .input:hover {
+        border-color: rgba(124, 148, 255, 0.3);
+      }
+      .input:focus-within {
+        border-color: var(--blue-hi);
+        background: rgba(10, 17, 38, 0.8);
+        box-shadow:
+          inset 0 1px 2px rgba(0, 0, 0, 0.35),
+          0 0 0 4px rgba(82, 113, 255, 0.18),
+          0 0 24px -6px rgba(82, 113, 255, 0.5);
+      }
+      .input.bad {
+        border-color: var(--danger);
+      }
+      .input svg.ico {
+        flex: none;
+        width: 19px;
+        height: 19px;
+        margin-left: 15px;
+        stroke: var(--mute);
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .input input {
+        flex: 1;
+        min-width: 0;
+        height: 52px;
+        background: transparent;
+        border: 0;
+        outline: 0;
+        color: var(--text);
+        font: 500 0.96rem var(--font);
+        padding: 0 14px 0 12px;
+      }
+      .input input::placeholder {
+        color: #5c6a90;
+      }
+      .input input:-webkit-autofill {
+        -webkit-text-fill-color: var(--text);
+        -webkit-box-shadow: 0 0 0 40px var(--field) inset;
+      }
+      .eye {
+        flex: none;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        padding: 0 14px;
+        height: 52px;
+        display: grid;
+        place-items: center;
+        border-radius: 0 14px 14px 0;
+      }
+      .eye svg {
+        width: 20px;
+        height: 20px;
+        stroke: var(--mute);
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .eye:hover svg {
+        stroke: var(--text);
+      }
+      .hint {
+        margin-top: 6px;
+        font-size: 0.76rem;
+        color: var(--mute);
+      }
+      .err {
+        margin-top: 6px;
+        font-size: 0.78rem;
+        color: var(--danger);
+        min-height: 0;
+      }
+
+      .row a {
+        font-size: 0.84rem;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .check {
+        display: flex;
+        gap: 11px;
+        align-items: flex-start;
+        cursor: pointer;
+        font-size: 0.84rem;
+        line-height: 1.45;
+        color: #c9d2ee;
+      }
+      .check input {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .box {
+        flex: none;
+        width: 22px;
+        height: 22px;
+        border-radius: 7px;
+        border: 1.5px solid #34466f;
+        background: var(--field);
+        display: grid;
+        place-items: center;
+        margin-top: 0;
+        transition:
+          background 0.15s,
+          border-color 0.15s;
+      }
+      .box svg {
+        width: 13px;
+        height: 13px;
+        stroke: #fff;
+        fill: none;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        opacity: 0;
+        transform: scale(0.6);
+        transition: all 0.15s;
+      }
+      .check input:checked + .box {
+        background: var(--blue);
+        border-color: var(--blue);
+      }
+      .check input:checked + .box svg {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .check input:focus-visible + .box {
+        box-shadow: 0 0 0 4px rgba(82, 113, 255, 0.3);
+      }
+
+      a,
+      .linkbtn {
+        color: var(--blue-hi);
+        text-decoration: none;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      a:hover,
+      .linkbtn:hover {
+        text-decoration: underline;
+      }
+      .linkbtn {
+        background: none;
+        border: 0;
+        font: 600 inherit var(--font);
+        font-size: inherit;
+        padding: 0;
+      }
+      :focus-visible {
+        outline: 2px solid var(--blue-hi);
+        outline-offset: 2px;
+        border-radius: 6px;
+      }
+
+      .btn {
+        width: 100%;
+        height: 54px;
+        border: 0;
+        border-radius: 14px;
+        cursor: pointer;
+        font: 700 1rem var(--font);
+        color: #fff;
+        background: var(--blue);
+        box-shadow: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition:
+          transform 0.12s,
+          filter 0.15s,
+          opacity 0.15s;
+      }
+      .btn:hover {
+        background: #4663f0;
+      }
+      .btn:active {
+        background: #3f5ae6;
+      }
+      .btn[disabled] {
+        opacity: 0.45;
+        cursor: not-allowed;
+        box-shadow: none;
+        filter: none;
+        transform: none;
+      }
+      .btn.ghost {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(124, 148, 255, 0.22);
+        box-shadow: none;
+        color: var(--text);
+        font-weight: 600;
+      }
+      .btn.ghost:hover {
+        border-color: rgba(150, 172, 255, 0.5);
+        background: rgba(255, 255, 255, 0.07);
+      }
+      .btn svg {
+        width: 20px;
+        height: 20px;
+        flex: none;
+      }
+      .spin {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        border: 2.5px solid rgba(255, 255, 255, 0.35);
+        border-top-color: #fff;
+        animation: sp 0.7s linear infinite;
+      }
+      @keyframes sp {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .or {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #5c6a90;
+        font-size: 0.8rem;
+        margin: 2px 0;
+      }
+      .or::before,
+      .or::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(124, 148, 255, 0.3),
+          transparent
+        );
+      }
+
+      .alert {
+        display: none;
+        gap: 10px;
+        align-items: flex-start;
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 0.84rem;
+        line-height: 1.45;
+      }
+      .alert.show {
+        display: flex;
+      }
+      .alert svg {
+        flex: none;
+        width: 18px;
+        height: 18px;
+        margin-top: 1px;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .alert.error {
+        background: rgba(255, 128, 137, 0.1);
+        border: 1px solid rgba(255, 128, 137, 0.35);
+        color: #ffc2c7;
+      }
+      .alert.error svg {
+        stroke: var(--danger);
+      }
+      .alert.good {
+        background: rgba(85, 217, 166, 0.1);
+        border: 1px solid rgba(85, 217, 166, 0.35);
+        color: #bff2dd;
+      }
+      .alert.good svg {
+        stroke: var(--ok);
+      }
+
+      .switch {
+        margin-top: 20px;
+        text-align: center;
+        font-size: 0.9rem;
+        color: var(--mute);
+      }
+      .help {
+        margin-top: 16px;
+        border: 1px solid rgba(124, 148, 255, 0.14);
+        border-radius: 20px;
+        padding: 16px;
+        text-align: center;
+        font-size: 0.84rem;
+        color: var(--mute);
+        background: rgba(10, 17, 36, 0.55);
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+      }
+      .help strong {
+        display: block;
+        color: var(--text);
+        font-size: 0.92rem;
+        margin-bottom: 3px;
+      }
+
+      .notice {
+        text-align: center;
+        padding: 6px 0 2px;
+      }
+      .badge {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        margin: 0 auto 16px;
+        display: grid;
+        place-items: center;
+        background: rgba(82, 113, 255, 0.14);
+        border: 1px solid rgba(82, 113, 255, 0.4);
+      }
+      .badge svg {
+        width: 30px;
+        height: 30px;
+        stroke: var(--blue-hi);
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .notice .sub {
+        margin-bottom: 20px;
+      }
+      .notice strong {
+        color: var(--text);
+      }
+      .stack {
+        display: grid;
+        gap: 12px;
+      }
+
+      .who {
+        margin-top: 18px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      .who div {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 13px 15px;
+        font-size: 0.88rem;
+      }
+      .who div + div {
+        border-top: 1px solid var(--line);
+      }
+      .who span:first-child {
+        color: var(--mute);
+      }
+      .who span:last-child {
+        font-weight: 600;
+        text-align: right;
+        word-break: break-all;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+      body.booting .card,
+      body.booting .help,
+      body.booting #app {
+        visibility: hidden;
+      }
+
+      dialog {
+        margin: auto;
+        max-width: min(430px, 92vw);
+        width: 100%;
+        background: var(--card);
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 24px 22px;
+      }
+      dialog::backdrop {
+        background: rgba(2, 4, 10, 0.78);
+      }
+      dialog h2 {
+        font-size: 1.2rem;
+        margin-bottom: 12px;
+      }
+      dialog ul {
+        padding-left: 18px;
+        display: grid;
+        gap: 9px;
+        font-size: 0.88rem;
+        line-height: 1.5;
+        color: #c9d2ee;
+        margin-bottom: 20px;
+      }
+
+      /* ---------- app ---------- */
+      body.in-app .lines,
+      body.in-app .glow.g2 {
+        opacity: 0.5;
+      }
+      #app {
+        position: relative;
+        z-index: 1;
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 4px 0 110px;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 6px 2px 16px;
+      }
+      .av {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        border: 1px solid rgba(124, 148, 255, 0.3);
+        background: rgba(82, 113, 255, 0.14);
+        color: #fff;
+        font: 700 1rem var(--font);
+        cursor: pointer;
+      }
+      .top small {
+        display: block;
+        color: var(--mute);
+        font-size: 0.76rem;
+      }
+      .top b {
+        font-size: 1.02rem;
+      }
+      .g {
+        background: linear-gradient(
+          165deg,
+          rgba(24, 38, 78, 0.55),
+          rgba(9, 15, 33, 0.78)
+        );
+        border: 1px solid rgba(132, 156, 255, 0.16);
+        border-radius: 22px;
+        padding: 18px;
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+      }
+      .bal {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(150deg, #21346f, #0d1738 70%);
+        border-color: rgba(150, 172, 255, 0.28);
+      }
+      .bal svg.dec {
+        position: absolute;
+        right: -30px;
+        top: -10px;
+        width: 260px;
+        opacity: 0.5;
+        pointer-events: none;
+      }
+      .bal svg.dec path {
+        fill: none;
+        stroke: #7f95ff;
+        stroke-width: 1;
+        stroke-opacity: 0.5;
+      }
+      .lbl {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #a9b6e0;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+      .lbl button {
+        background: none;
+        border: 0;
+        cursor: pointer;
+        display: grid;
+        color: #c9d2ee;
+      }
+      .amt {
+        font-size: 2.1rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin: 6px 0 14px;
+        position: relative;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        position: relative;
+      }
+      .stats div {
+        background: rgba(4, 8, 20, 0.38);
+        border-radius: 13px;
+        padding: 10px;
+      }
+      .stats small {
+        display: block;
+        color: #9fb0e0;
+        font-size: 0.68rem;
+      }
+      .stats b {
+        font-size: 0.86rem;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .two .btn {
+        height: 50px;
+      }
+      .ic {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+      }
+      .h2 {
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin: 24px 2px 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .h2 button {
+        background: none;
+        border: 0;
+        color: var(--blue-hi);
+        font: 600 0.8rem var(--font);
+        cursor: pointer;
+      }
+      .qa {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .qa button {
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(124, 148, 255, 0.16);
+        border-radius: 18px;
+        padding: 14px 6px;
+        color: var(--text);
+        font: 600 0.78rem var(--font);
+        cursor: pointer;
+        display: grid;
+        justify-items: center;
+        gap: 9px;
+      }
+      .qa i {
+        width: 40px;
+        height: 40px;
+        border-radius: 13px;
+        background: rgba(82, 113, 255, 0.16);
+        display: grid;
+        place-items: center;
+        color: var(--blue-hi);
+      }
+      .feat {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        cursor: pointer;
+      }
+      .feat h3 {
+        font-size: 1.05rem;
+      }
+      .feat p {
+        color: #97a5cf;
+        font-size: 0.82rem;
+        margin-top: 4px;
+      }
+      .chip {
+        display: inline-block;
+        border-radius: 99px;
+        background: rgba(82, 113, 255, 0.18);
+        color: #b4c2ff;
+        font-size: 0.7rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        margin-top: 10px;
+      }
+      .li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 0;
+      }
+      .li + .li {
+        border-top: 1px solid rgba(124, 148, 255, 0.12);
+      }
+      .li i {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        background: rgba(82, 113, 255, 0.14);
+        color: var(--blue-hi);
+        flex: none;
+      }
+      .li div {
+        flex: 1;
+        min-width: 0;
+      }
+      .li b {
+        display: block;
+        font-size: 0.88rem;
+      }
+      .li small {
+        color: var(--mute);
+        font-size: 0.74rem;
+      }
+      .li .r {
+        font-weight: 700;
+        font-size: 0.88rem;
+      }
+      .pos {
+        color: var(--ok);
+      }
+      .neg {
+        color: #ffb3b9;
+      }
+      .empty {
+        color: var(--mute);
+        font-size: 0.86rem;
+        text-align: center;
+        padding: 14px 0;
+      }
+      .seg {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: rgba(7, 12, 28, 0.7);
+        border: 1px solid rgba(124, 148, 255, 0.16);
+        border-radius: 15px;
+        padding: 4px;
+        margin: 4px 0 16px;
+      }
+      .seg button {
+        height: 42px;
+        border: 0;
+        border-radius: 11px;
+        background: none;
+        color: var(--mute);
+        font: 700 0.86rem var(--font);
+        cursor: pointer;
+      }
+      .seg button.on {
+        background: var(--blue);
+        color: #fff;
+      }
+      .tk {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        text-align: left;
+        margin-bottom: 10px;
+        color: var(--text);
+        font-family: var(--font);
+        cursor: pointer;
+      }
+      .tk b {
+        display: block;
+        font-size: 0.92rem;
+      }
+      .tk small {
+        color: var(--mute);
+        font-size: 0.76rem;
+      }
+      .tk .rw {
+        margin-left: auto;
+        text-align: right;
+        font-weight: 800;
+        color: #b4c2ff;
+        white-space: nowrap;
+      }
+      .tk .rw small {
+        display: block;
+        font-weight: 600;
+      }
+      .tk.dn {
+        opacity: 0.5;
+      }
+      .spon {
+        display: inline-block;
+        font-size: 0.62rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: #ffd58a;
+        background: rgba(255, 190, 80, 0.12);
+        border-radius: 6px;
+        padding: 2px 6px;
+        margin-bottom: 4px;
+      }
+      .nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 5;
+        display: flex;
+        justify-content: center;
+        padding: 0 12px max(12px, env(safe-area-inset-bottom));
+      }
+      .nav div {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        width: 100%;
+        max-width: 456px;
+        background: rgba(9, 15, 33, 0.85);
+        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(124, 148, 255, 0.2);
+        border-radius: 22px;
+        padding: 6px;
+      }
+      .nav button {
+        background: none;
+        border: 0;
+        border-radius: 16px;
+        padding: 9px 0 7px;
+        color: var(--mute);
+        font: 600 0.66rem var(--font);
+        display: grid;
+        justify-items: center;
+        gap: 4px;
+        cursor: pointer;
+      }
+      .nav button.on {
+        color: #fff;
+        background: rgba(82, 113, 255, 0.22);
+      }
+      .nav button.on .ic {
+        stroke: var(--blue-hi);
+      }
+      .sheet {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+      }
+      .sheet .bg {
+        position: absolute;
+        inset: 0;
+        background: rgba(2, 4, 10, 0.72);
+      }
+      .sb {
+        position: relative;
+        width: 100%;
+        max-width: 480px;
+        max-height: 92vh;
+        overflow: auto;
+        background: #0b1326;
+        border: 1px solid rgba(132, 156, 255, 0.22);
+        border-radius: 26px 26px 0 0;
+        padding: 22px 20px max(24px, env(safe-area-inset-bottom));
+      }
+      .sb h2 {
+        font-size: 1.2rem;
+        margin-bottom: 4px;
+        padding-right: 40px;
+      }
+      .sb .x {
+        position: absolute;
+        right: 14px;
+        top: 14px;
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        border: 0;
+        background: rgba(255, 255, 255, 0.06);
+        color: #fff;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+      }
+      .sb .field {
+        margin-top: 14px;
+      }
+      .sb .btn {
+        margin-top: 18px;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .chips button {
+        border: 1px solid rgba(124, 148, 255, 0.25);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text);
+        border-radius: 11px;
+        padding: 9px 12px;
+        font: 600 0.8rem var(--font);
+        cursor: pointer;
+      }
+      .chips button.on {
+        border-color: var(--blue-hi);
+        background: rgba(82, 113, 255, 0.22);
+      }
+      .kv {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 0;
+        font-size: 0.9rem;
+      }
+      .kv + .kv {
+        border-top: 1px solid rgba(124, 148, 255, 0.12);
+      }
+      .kv span {
+        color: var(--mute);
+      }
+      .kv b {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        word-break: break-all;
+        text-align: right;
+      }
+      .kv button {
+        background: rgba(82, 113, 255, 0.18);
+        border: 0;
+        color: var(--blue-hi);
+        border-radius: 9px;
+        padding: 6px;
+        cursor: pointer;
+        display: grid;
+      }
+      .timer {
+        font-weight: 800;
+        color: #ffd58a;
+        font-size: 0.9rem;
+      }
+      .note {
+        font-size: 0.76rem;
+        color: var(--mute);
+        margin-top: 12px;
+        line-height: 1.5;
+      }
+      .steps {
+        margin: 14px 0 0 18px;
+        display: grid;
+        gap: 8px;
+        color: #c9d2ee;
+        font-size: 0.88rem;
+        line-height: 1.45;
+      }
+      #toast {
+        position: fixed;
+        left: 50%;
+        top: max(16px, env(safe-area-inset-top));
+        transform: translateX(-50%);
+        z-index: 40;
+        background: #122050;
+        border: 1px solid rgba(150, 172, 255, 0.4);
+        padding: 12px 16px;
+        border-radius: 14px;
+        font-size: 0.86rem;
+        font-weight: 600;
+        max-width: 90vw;
+        display: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      @media (min-width: 520px) {
+        .card {
+          padding: 30px 28px 28px;
+        }
+      }
+    </style>
+  </head>
+  <body class="booting in-app">
+    <div class="glow g1" aria-hidden="true"></div>
+    <div class="glow g2" aria-hidden="true"></div>
+    <svg
+      class="lines"
+      viewBox="0 0 1000 1400"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#5271ff" stop-opacity="0" />
+          <stop offset=".35" stop-color="#7f95ff" />
+          <stop offset=".75" stop-color="#5271ff" />
+          <stop offset="1" stop-color="#5271ff" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <g class="rb a" stroke="url(#lg)">
+        <path
+          d="M-120 178 C 230 -188, 560 702, 1120 -155"
+          stroke-opacity="0.20"
+        />
+        <path
+          d="M-120 185 C 230 -167, 560 686, 1120 -122"
+          stroke-opacity="0.24"
+        />
+        <path
+          d="M-120 193 C 230 -146, 560 670, 1120 -89"
+          stroke-opacity="0.28"
+        />
+        <path
+          d="M-120 201 C 230 -125, 560 653, 1120 -56"
+          stroke-opacity="0.33"
+        />
+        <path
+          d="M-120 209 C 230 -105, 560 637, 1120 -24"
+          stroke-opacity="0.39"
+        />
+        <path d="M-120 217 C 230 -84, 560 620, 1120 9" stroke-opacity="0.45" />
+        <path d="M-120 225 C 230 -63, 560 604, 1120 42" stroke-opacity="0.51" />
+        <path d="M-120 232 C 230 -43, 560 588, 1120 75" stroke-opacity="0.57" />
+        <path
+          d="M-120 240 C 230 -22, 560 571, 1120 108"
+          stroke-opacity="0.63"
+        />
+        <path d="M-120 248 C 230 -1, 560 555, 1120 141" stroke-opacity="0.70" />
+        <path d="M-120 256 C 230 20, 560 538, 1120 174" stroke-opacity="0.77" />
+        <path d="M-120 264 C 230 40, 560 522, 1120 206" stroke-opacity="0.77" />
+        <path d="M-120 272 C 230 61, 560 505, 1120 239" stroke-opacity="0.70" />
+        <path d="M-120 280 C 230 82, 560 489, 1120 272" stroke-opacity="0.63" />
+        <path
+          d="M-120 288 C 230 102, 560 472, 1120 305"
+          stroke-opacity="0.57"
+        />
+        <path
+          d="M-120 295 C 230 123, 560 456, 1120 338"
+          stroke-opacity="0.51"
+        />
+        <path
+          d="M-120 303 C 230 144, 560 440, 1120 371"
+          stroke-opacity="0.45"
+        />
+        <path
+          d="M-120 311 C 230 165, 560 423, 1120 404"
+          stroke-opacity="0.39"
+        />
+        <path
+          d="M-120 319 C 230 185, 560 407, 1120 436"
+          stroke-opacity="0.33"
+        />
+        <path
+          d="M-120 327 C 230 206, 560 390, 1120 469"
+          stroke-opacity="0.28"
+        />
+        <path
+          d="M-120 335 C 230 227, 560 374, 1120 502"
+          stroke-opacity="0.24"
+        />
+        <path
+          d="M-120 342 C 230 248, 560 358, 1120 535"
+          stroke-opacity="0.20"
+        />
+      </g>
+      <g class="rb b" stroke="url(#lg)">
+        <path
+          d="M1120 1212 C 770 1558, 440 720, -120 1509"
+          stroke-opacity="0.20"
+        />
+        <path
+          d="M1120 1203 C 770 1536, 440 738, -120 1474"
+          stroke-opacity="0.25"
+        />
+        <path
+          d="M1120 1195 C 770 1514, 440 756, -120 1439"
+          stroke-opacity="0.31"
+        />
+        <path
+          d="M1120 1186 C 770 1492, 440 773, -120 1403"
+          stroke-opacity="0.37"
+        />
+        <path
+          d="M1120 1178 C 770 1470, 440 791, -120 1368"
+          stroke-opacity="0.44"
+        />
+        <path
+          d="M1120 1169 C 770 1448, 440 808, -120 1333"
+          stroke-opacity="0.52"
+        />
+        <path
+          d="M1120 1161 C 770 1425, 440 826, -120 1298"
+          stroke-opacity="0.60"
+        />
+        <path
+          d="M1120 1153 C 770 1403, 440 844, -120 1263"
+          stroke-opacity="0.68"
+        />
+        <path
+          d="M1120 1144 C 770 1381, 440 861, -120 1228"
+          stroke-opacity="0.76"
+        />
+        <path
+          d="M1120 1136 C 770 1359, 440 879, -120 1192"
+          stroke-opacity="0.76"
+        />
+        <path
+          d="M1120 1127 C 770 1337, 440 896, -120 1157"
+          stroke-opacity="0.68"
+        />
+        <path
+          d="M1120 1119 C 770 1315, 440 914, -120 1122"
+          stroke-opacity="0.60"
+        />
+        <path
+          d="M1120 1111 C 770 1292, 440 932, -120 1087"
+          stroke-opacity="0.52"
+        />
+        <path
+          d="M1120 1102 C 770 1270, 440 949, -120 1052"
+          stroke-opacity="0.44"
+        />
+        <path
+          d="M1120 1094 C 770 1248, 440 967, -120 1017"
+          stroke-opacity="0.37"
+        />
+        <path
+          d="M1120 1085 C 770 1226, 440 984, -120 981"
+          stroke-opacity="0.31"
+        />
+        <path
+          d="M1120 1077 C 770 1204, 440 1002, -120 946"
+          stroke-opacity="0.25"
+        />
+        <path
+          d="M1120 1068 C 770 1182, 440 1020, -120 911"
+          stroke-opacity="0.20"
+        />
+      </g>
+    </svg>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <div id="app">
+      <div id="view"></div>
+      <nav class="nav"><div id="nav"></div></nav>
+      <div id="sheet" class="sheet" hidden>
+        <div class="bg"></div>
+        <div class="sb" id="sb"></div>
+      </div>
+      <div id="toast" role="status"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script>
+      (function () {
+        "use strict";
+        var SUPABASE_URL = "https://squepezrpzjypviyxfmb.supabase.co";
+        var SUPABASE_KEY = "sb_publishable_qz3SFyxYTiAvaDPWLnyRRg_6FfO7BuP";
+        var $ = function (s, r) {
+          return (r || document).querySelector(s);
+        };
+        var $$ = function (s, r) {
+          return Array.prototype.slice.call(
+            (r || document).querySelectorAll(s),
+          );
+        };
+        var ICON_ALERT =
+          '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg>';
+        function setBusy(btn, busy, text) {
+          var label = $(".label", btn);
+          if (busy) {
+            btn.disabled = true;
+            btn.dataset.text = label.textContent;
+            label.innerHTML = '<span class="spin"></span>';
+          } else {
+            label.textContent = text || btn.dataset.text || label.textContent;
+            btn.disabled = false;
+          }
+        }
+        var storage = {
+          getItem: function (k) {
+            var a = localStorage.getItem(k);
+            return a !== null ? a : sessionStorage.getItem(k);
+          },
+          setItem: function (k, v) {
+            var r = localStorage.getItem("pv_remember") !== "0";
+            (r ? localStorage : sessionStorage).setItem(k, v);
+            (r ? sessionStorage : localStorage).removeItem(k);
+          },
+          removeItem: function (k) {
+            localStorage.removeItem(k);
+            sessionStorage.removeItem(k);
+          },
+        };
+        var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+          auth: {
+            storage: storage,
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: true,
+          },
+        });
+        function toLogin() {
+          location.replace("index.html");
+        }
+
+        var TEST_MODE = true; /* no real money moves until a payment provider is connected */
+        var user = null,
+          S = null,
+          tab = "home",
+          seg = "normal",
+          timer = null,
+          dep = {};
+        var P = {
+          home: "M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z",
+          task: "M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2",
+          wallet:
+            "M3 7a2 2 0 0 1 2-2h13v4M3 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9H5a2 2 0 0 1-2-1zM16 14h.01",
+          refer:
+            "M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-3A3.5 3.5 0 0 0 6 17.5V19M11 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 8v6M22 11h-6",
+          games:
+            "M6 9h12a3 3 0 0 1 3 3v3a3 3 0 0 1-5.2 2L14 15h-4l-1.8 2A3 3 0 0 1 3 15v-3a3 3 0 0 1 3-3zM8 11v3M6.5 12.5h3M16 12h.01M18 13.5h.01",
+          dep: "M12 4v12M7 11l5 5 5-5M5 20h14",
+          wd: "M12 16V4M7 9l5-5 5 5M5 20h14",
+          copy: "M9 9h10v10H9zM5 15V5h10",
+          x: "M6 6l12 12M18 6 6 18",
+          eye: "M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
+          eyeoff:
+            "M3 3l18 18M10.6 5.7A9.9 9.9 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-3.1 3.9M6.6 6.9A15.6 15.6 0 0 0 2.5 12S6 18.5 12 18.5c1.6 0 3-.4 4.3-1",
+          hist: "M4 12a8 8 0 1 0 2.5-5.8M4 5v4h4M12 8v4l3 2",
+        };
+        function ic(n) {
+          return (
+            '<svg class="ic" viewBox="0 0 24 24"><path d="' + P[n] + '"/></svg>'
+          );
+        }
+        function esc(s) {
+          return String(s).replace(/[&<>"]/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+          });
+        }
+        function naira(n) {
+          return "\u20A6" + Number(n).toLocaleString("en-NG");
+        }
+        function today() {
+          return new Date().toISOString().slice(0, 10);
+        }
+        var NORMAL = [
+          {
+            id: "n1",
+            t: "Daily check-in",
+            r: 20,
+            daily: 1,
+            s: [
+              "Open Payversee once every day.",
+              "Tap the button below to claim your reward.",
+            ],
+          },
+          {
+            id: "n2",
+            t: "Complete your profile",
+            r: 50,
+            s: [
+              "Make sure your full name and phone number are correct.",
+              "Tap the button below when you are done.",
+            ],
+          },
+          {
+            id: "n3",
+            t: "Follow Payversee on Instagram",
+            r: 30,
+            s: [
+              "Open our Instagram page and follow it.",
+              "Come back and tap the button below.",
+            ],
+          },
+          {
+            id: "n4",
+            t: "Share Payversee on WhatsApp status",
+            r: 50,
+            s: [
+              "Post your referral link on your WhatsApp status.",
+              "Keep it up for 24 hours, then tap the button below.",
+            ],
+          },
+        ];
+        var SPONSORED = [
+          {
+            id: "s1",
+            t: "Nova Mart",
+            sub: "Create a free account",
+            r: 300,
+            s: [
+              "Open the Nova Mart sign-up page.",
+              "Create a free account with your email.",
+              "Come back and tap the button below.",
+            ],
+          },
+          {
+            id: "s2",
+            t: "Orbit Data",
+            sub: "Install the app and sign up",
+            r: 400,
+            s: [
+              "Install the Orbit Data app.",
+              "Sign up with your phone number.",
+              "Come back and tap the button below.",
+            ],
+          },
+          {
+            id: "s3",
+            t: "Ziva Travel",
+            sub: "Subscribe to the newsletter",
+            r: 150,
+            s: [
+              "Open the Ziva Travel website.",
+              "Subscribe with your email.",
+              "Come back and tap the button below.",
+            ],
+          },
+        ];
+        function load() {
+          var k = "pv_state_" + user.id;
+          try {
+            S = JSON.parse(localStorage.getItem(k));
+          } catch (e) {
+            S = null;
+          }
+          if (!S)
+            S = {
+              bal: 0,
+              dep: 0,
+              earn: 0,
+              refs: 0,
+              tx: [],
+              done: {},
+              hide: false,
+            };
+        }
+        function save() {
+          try {
+            localStorage.setItem("pv_state_" + user.id, JSON.stringify(S));
+          } catch (e) {}
+        }
+        function addTx(label, amt, kind) {
+          S.tx.unshift({ l: label, a: amt, k: kind, d: Date.now() });
+          S.tx = S.tx.slice(0, 50);
+        }
+        function toast(m) {
+          var el = $("#toast");
+          el.textContent = m;
+          el.style.display = "block";
+          clearTimeout(toast.t);
+          toast.t = setTimeout(function () {
+            el.style.display = "none";
+          }, 2600);
+        }
+        function meta() {
+          return (user && user.user_metadata) || {};
+        }
+        function firstName() {
+          return (meta().full_name || meta().name || "there")
+            .trim()
+            .split(/\s+/)[0];
+        }
+        function isDone(x) {
+          return !!S.done[x.id + (x.daily ? ":" + today() : "")];
+        }
+        function dayEarn() {
+          var d = new Date();
+          d.setHours(0, 0, 0, 0);
+          return S.tx
+            .filter(function (x) {
+              return x.k === "earn" && x.d >= d.getTime();
+            })
+            .reduce(function (a, x) {
+              return a + x.a;
+            }, 0);
+        }
+
+        function txRows(list) {
+          if (!list.length)
+            return '<p class="empty">No activity yet. Make a deposit or do a task to start.</p>';
+          return list
+            .map(function (x) {
+              var pos = x.a > 0,
+                dt = new Date(x.d).toLocaleDateString("en-NG", {
+                  day: "numeric",
+                  month: "short",
+                });
+              return (
+                '<div class="li"><i>' +
+                ic(x.k === "dep" ? "dep" : x.k === "wd" ? "wd" : "task") +
+                "</i><div><b>" +
+                esc(x.l) +
+                "</b><small>" +
+                dt +
+                '</small></div><span class="r ' +
+                (pos ? "pos" : "neg") +
+                '">' +
+                (pos ? "+" : "-") +
+                naira(Math.abs(x.a)) +
+                "</span></div>"
+              );
+            })
+            .join("");
+        }
+        function balCard() {
+          var h = S.hide,
+            m = function (v) {
+              return h ? "\u2022\u2022\u2022\u2022" : naira(v);
+            };
+          return (
+            '<div class="g bal"><svg class="dec" viewBox="0 0 260 200" aria-hidden="true"><path d="M0 150C60 90 130 150 260 40"/><path d="M0 170C70 110 140 170 260 64"/><path d="M0 190C80 130 150 190 260 88"/><path d="M0 130C50 70 120 130 260 16"/></svg>' +
+            '<div class="lbl">Total balance <button data-act="hide" aria-label="Show or hide balance"><svg class="ic" viewBox="0 0 24 24"><path d="' +
+            (h ? P.eyeoff : P.eye) +
+            '"/></svg></button></div>' +
+            '<div class="amt">' +
+            m(S.bal) +
+            "</div>" +
+            '<div class="stats"><div><small>Deposited</small><b>' +
+            m(S.dep) +
+            "</b></div><div><small>Earned</small><b>" +
+            m(S.earn) +
+            "</b></div><div><small>Referrals</small><b>" +
+            S.refs +
+            "</b></div></div></div>" +
+            '<div class="two"><button class="btn" data-act="dep">' +
+            ic("dep") +
+            'Deposit</button><button class="btn ghost" data-act="wd">' +
+            ic("wd") +
+            "Withdraw</button></div>"
+          );
+        }
+        function taskRow(x, sp) {
+          var d = isDone(x);
+          return (
+            '<button class="g tk' +
+            (d ? " dn" : "") +
+            '" data-act="task" data-id="' +
+            x.id +
+            '"><i class="li" style="padding:0"><i>' +
+            ic("task") +
+            "</i></i><span>" +
+            (sp ? '<em class="spon">SPONSORED</em>' : "") +
+            "<b>" +
+            esc(x.t) +
+            "</b><small>" +
+            esc(x.sub || (x.daily ? "Repeats daily" : "One time")) +
+            '</small></span><span class="rw">+' +
+            naira(x.r) +
+            "<small>" +
+            (d ? "Done" : "Start") +
+            "</small></span></button>"
+          );
+        }
+        function render() {
+          if (!S) return;
+          var v = "";
+          if (tab === "home") {
+            v =
+              '<div class="top"><button class="av" data-act="prof" aria-label="Profile">' +
+              esc(firstName().charAt(0).toUpperCase()) +
+              "</button><div><small>Welcome back</small><b>" +
+              esc(firstName()) +
+              "</b></div></div>" +
+              balCard() +
+              '<div class="h2">Quick actions</div><div class="qa">' +
+              [
+                ["dep", "Deposit", "dep"],
+                ["wd", "Withdraw", "wd"],
+                ["task", "Tasks", "go:task"],
+                ["games", "Games", "go:games"],
+                ["refer", "Refer", "go:refer"],
+                ["hist", "History", "go:wallet"],
+              ]
+                .map(function (q) {
+                  return (
+                    '<button data-act="' +
+                    q[2] +
+                    '"><i>' +
+                    ic(q[0]) +
+                    "</i>" +
+                    q[1] +
+                    "</button>"
+                  );
+                })
+                .join("") +
+              "</div>" +
+              '<div class="h2">Featured</div><div class="g feat" data-act="go:games"><div><h3>Play Ludo. Earn. Repeat.</h3><p>Challenge a player at your stake and the winner takes the pot.</p><span class="chip">Stakes from ' +
+              naira(500) +
+              "</span></div>" +
+              ic("games").replace(
+                'class="ic"',
+                'class="ic" style="width:44px;height:44px;color:#7f95ff"',
+              ) +
+              "</div>" +
+              '<div class="h2">Recent activity <button data-act="go:wallet">See all</button></div><div class="g">' +
+              txRows(S.tx.slice(0, 4)) +
+              "</div>";
+          } else if (tab === "task") {
+            var list = seg === "normal" ? NORMAL : SPONSORED;
+            v =
+              '<div class="top"><div><small>Earned today</small><b>' +
+              naira(dayEarn()) +
+              '</b></div></div><div class="seg"><button data-act="seg:normal" class="' +
+              (seg === "normal" ? "on" : "") +
+              '">Normal tasks</button><button data-act="seg:sponsored" class="' +
+              (seg === "sponsored" ? "on" : "") +
+              '">Sponsored tasks</button></div>' +
+              list
+                .map(function (x) {
+                  return taskRow(x, seg === "sponsored");
+                })
+                .join("");
+          } else if (tab === "wallet") {
+            v =
+              '<div class="top"><b>Wallet</b></div>' +
+              balCard() +
+              '<div class="h2">Transaction history</div><div class="g">' +
+              txRows(S.tx) +
+              "</div>";
+          } else if (tab === "refer") {
+            var link =
+              location.origin +
+              location.pathname +
+              "?ref=" +
+              user.id.slice(0, 8);
+            v =
+              '<div class="top"><b>Refer and earn</b></div><div class="g"><h3 style="font-size:1.1rem">Invite friends. Earn ' +
+              naira(100) +
+              ' each.</h3><p class="note" style="margin-top:8px">You get paid when a friend signs up with your link and makes their first deposit.</p><div class="kv" style="margin-top:12px"><span>Your link</span><b style="font-size:.78rem">' +
+              esc(link) +
+              '</b><button data-act="copy" data-v="' +
+              esc(link) +
+              '" aria-label="Copy link">' +
+              ic("copy") +
+              '</button></div><div class="kv"><span>Friends joined</span><b>' +
+              S.refs +
+              "</b></div></div>";
+          } else {
+            v =
+              '<div class="top"><b>Games</b></div><div class="g feat" data-act="ludo"><div><h3>Ludo</h3><p>Two players. Equal stakes. Winner takes the pot, Payversee keeps a small fee.</p><span class="chip">Play for cash</span></div>' +
+              ic("games").replace(
+                'class="ic"',
+                'class="ic" style="width:44px;height:44px;color:#7f95ff"',
+              ) +
+              "</div>" +
+              ["Cards", "Draughts", "Trivia"]
+                .map(function (n) {
+                  return (
+                    '<div class="g feat" style="margin-top:12px;opacity:.55"><div><h3>' +
+                    n +
+                    '</h3><p>More games are on the way.</p></div><span class="chip">Coming soon</span></div>'
+                  );
+                })
+                .join("");
+          }
+          $("#view").innerHTML = v;
+          $("#nav").innerHTML = [
+            ["home", "Home"],
+            ["task", "Task"],
+            ["wallet", "Wallet"],
+            ["refer", "Refer"],
+            ["games", "Games"],
+          ]
+            .map(function (n) {
+              return (
+                '<button data-act="go:' +
+                n[0] +
+                '" class="' +
+                (tab === n[0] ? "on" : "") +
+                '">' +
+                ic(n[0]) +
+                n[1] +
+                "</button>"
+              );
+            })
+            .join("");
+        }
+
+        /* ---------- sheets ---------- */
+        function openSheet(html) {
+          clearInterval(timer);
+          $("#sb").innerHTML =
+            '<button class="x" data-act="close" aria-label="Close">' +
+            ic("x") +
+            "</button>" +
+            html;
+          $("#sheet").hidden = false;
+        }
+        function closeSheet() {
+          clearInterval(timer);
+          var s = $("#sheet");
+          if (s) s.hidden = true;
+        }
+        function depStart() {
+          dep = { amt: 1000 };
+          openSheet(
+            '<h2>Deposit</h2><p class="sub">Choose how much to add. We will give you a bank account to pay into.</p>' +
+              (TEST_MODE
+                ? '<p class="note">Test mode: no real money moves yet.</p>'
+                : "") +
+              '<div class="field"><label for="dAmt">Amount (\u20A6)</label><div class="input"><input id="dAmt" type="number" inputmode="numeric" value="1000" min="100"></div></div>' +
+              '<div class="chips" id="dChips">' +
+              [1000, 2500, 5000, 10000, 20000, 50000]
+                .map(function (n) {
+                  return (
+                    '<button data-act="chip" data-v="' +
+                    n +
+                    '" class="' +
+                    (n === 1000 ? "on" : "") +
+                    '">' +
+                    naira(n) +
+                    "</button>"
+                  );
+                })
+                .join("") +
+              '</div><div class="alert error" role="alert" id="sErr"></div><button class="btn" data-act="gen">Generate account</button>',
+          );
+        }
+        function depPay(a) {
+          var end = Date.now() + 3600000,
+            acct =
+              "9" + String(Math.floor(Math.random() * 1e9)).padStart(9, "0");
+          dep.tries = 0;
+          openSheet(
+            "<h2>Pay " +
+              naira(a) +
+              '</h2><p class="sub">Transfer the exact amount before the timer ends. Your wallet is credited automatically.</p><p class="timer" style="margin-top:10px">Expires in <span id="tm">60:00</span></p>' +
+              '<div style="margin-top:8px"><div class="kv"><span>Bank</span><b>Payversee Pay</b></div><div class="kv"><span>Account number</span><b>' +
+              acct +
+              '<button data-act="copy" data-v="' +
+              acct +
+              '" aria-label="Copy account number">' +
+              ic("copy") +
+              '</button></b></div><div class="kv"><span>Account name</span><b>Payversee Limited</b></div><div class="kv"><span>Amount</span><b>' +
+              naira(a) +
+              "</b></div></div>" +
+              (TEST_MODE
+                ? '<p class="note">Test mode: this account is not real. Tap the button below to simulate the payment.</p>'
+                : "") +
+              '<button class="btn" data-act="paid" data-v="' +
+              a +
+              '"><span class="label">I have paid</span></button><button class="btn ghost" data-act="close">Cancel</button>',
+          );
+          timer = setInterval(function () {
+            var s = Math.max(0, Math.round((end - Date.now()) / 1000)),
+              el = $("#tm");
+            if (el)
+              el.textContent =
+                String(Math.floor(s / 60)).padStart(2, "0") +
+                ":" +
+                String(s % 60).padStart(2, "0");
+            if (!s) closeSheet();
+          }, 1000);
+        }
+        function wdStart() {
+          openSheet(
+            '<h2>Withdraw</h2><p class="sub">Available: ' +
+              naira(S.bal) +
+              ". Minimum withdrawal is " +
+              naira(1000) +
+              '.</p><div class="field"><label for="wAmt">Amount (\u20A6)</label><div class="input"><input id="wAmt" type="number" inputmode="numeric" placeholder="1000"></div></div>' +
+              '<div class="field"><label for="wBank">Bank name</label><div class="input"><input id="wBank" type="text" placeholder="e.g. GTBank"></div></div><div class="field"><label for="wNo">Account number</label><div class="input"><input id="wNo" type="text" inputmode="numeric" maxlength="10" placeholder="10 digits"></div></div>' +
+              '<p class="note">The account name must match the name on your Payversee account: ' +
+              esc(meta().full_name || "your registered name") +
+              '.</p><div class="alert error" role="alert" id="sErr"></div><button class="btn" data-act="wdgo">Request withdrawal</button>',
+          );
+        }
+        function sErr(m) {
+          var e = $("#sErr");
+          e.innerHTML = ICON_ALERT + "<span></span>";
+          e.lastChild.textContent = m;
+          e.classList.add("show");
+        }
+        function taskSheet(id) {
+          var x = NORMAL.concat(SPONSORED).filter(function (q) {
+            return q.id === id;
+          })[0];
+          if (!x) return;
+          var d = isDone(x);
+          openSheet(
+            (x.sub ? '<em class="spon">SPONSORED</em>' : "") +
+              "<h2>" +
+              esc(x.t) +
+              '</h2><p class="sub">Reward: <b style="color:#b4c2ff">' +
+              naira(x.r) +
+              '</b></p><ol class="steps">' +
+              x.s
+                .map(function (s) {
+                  return "<li>" + esc(s) + "</li>";
+                })
+                .join("") +
+              "</ol>" +
+              '<button class="btn" data-act="claim" data-id="' +
+              x.id +
+              '"' +
+              (d ? " disabled" : "") +
+              '><span class="label">' +
+              (d ? "Completed" : "I have done this") +
+              "</span></button>",
+          );
+        }
+
+        /* ---------- actions ---------- */
+        document.addEventListener("click", function (e) {
+          var b = e.target.closest("[data-act]");
+          if (!b || !$("#app") || $("#app").hidden) return;
+          var a = b.dataset.act,
+            v = b.dataset.v,
+            id = b.dataset.id;
+          if (a.indexOf("go:") === 0) {
+            tab = a.slice(3);
+            closeSheet();
+            render();
+            window.scrollTo(0, 0);
+          } else if (a.indexOf("seg:") === 0) {
+            seg = a.slice(4);
+            render();
+          } else if (a === "hide") {
+            S.hide = !S.hide;
+            save();
+            render();
+          } else if (a === "dep") depStart();
+          else if (a === "wd") wdStart();
+          else if (a === "close") closeSheet();
+          else if (a === "chip") {
+            $("#dAmt").value = v;
+            $$("#dChips button").forEach(function (c) {
+              c.classList.toggle("on", c === b);
+            });
+          } else if (a === "gen") {
+            var n = parseInt($("#dAmt").value, 10);
+            if (!n || n < 100) {
+              sErr("Enter an amount of \u20A6100 or more.");
+              return;
+            }
+            if (n > 1000000) {
+              sErr("The most you can deposit at once is \u20A61,000,000.");
+              return;
+            }
+            depPay(n);
+          } else if (a === "paid") {
+            var n2 = parseInt(v, 10);
+            dep.tries = (dep.tries || 0) + 1;
+            setBusy(b, true);
+            setTimeout(function () {
+              if (TEST_MODE && dep.tries < 2) {
+                setBusy(b, false, "I have paid");
+                toast(
+                  "Payment not detected yet. Bank transfers can take 1 to 2 minutes.",
+                );
+                return;
+              }
+              S.bal += n2;
+              S.dep += n2;
+              addTx("Deposit", n2, "dep");
+              save();
+              clearInterval(timer);
+              openSheet(
+                '<div class="notice" style="padding-top:10px"><div class="badge"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><h2 style="padding:0">Deposit successful</h2><p class="sub">' +
+                  naira(n2) +
+                  ' has been added to your wallet.</p></div><button class="btn" data-act="go:home">Done</button>',
+              );
+              render();
+            }, 1400);
+          } else if (a === "wdgo") {
+            var w = parseInt($("#wAmt").value, 10),
+              bank = $("#wBank").value.trim(),
+              no = $("#wNo").value.trim();
+            if (!w || w < 1000)
+              return sErr("The minimum withdrawal is \u20A61,000.");
+            if (w > S.bal)
+              return sErr("You do not have enough balance for that.");
+            if (bank.length < 3) return sErr("Enter your bank name.");
+            if (!/^\d{10}$/.test(no))
+              return sErr("Enter your 10-digit account number.");
+            S.bal -= w;
+            addTx("Withdrawal requested", -w, "wd");
+            save();
+            closeSheet();
+            render();
+            toast("Withdrawal requested. It is being reviewed.");
+          } else if (a === "task") taskSheet(id);
+          else if (a === "claim") {
+            var x = NORMAL.concat(SPONSORED).filter(function (q) {
+              return q.id === id;
+            })[0];
+            if (!x || isDone(x)) return;
+            setBusy(b, true);
+            setTimeout(function () {
+              S.done[x.id + (x.daily ? ":" + today() : "")] = 1;
+              S.bal += x.r;
+              S.earn += x.r;
+              addTx(x.t, x.r, "earn");
+              save();
+              closeSheet();
+              render();
+              toast("+" + naira(x.r) + " added to your wallet.");
+            }, 1500);
+          } else if (a === "copy") {
+            if (navigator.clipboard)
+              navigator.clipboard.writeText(v).then(
+                function () {
+                  toast("Copied");
+                },
+                function () {
+                  toast("Could not copy");
+                },
+              );
+            else toast("Copy is not supported here");
+          } else if (a === "ludo")
+            openSheet(
+              '<h2>Ludo</h2><p class="sub">Pick your stake. The winner takes the pot, minus a small Payversee fee.</p><div class="chips">' +
+                [500, 1000, 2000, 5000]
+                  .map(function (n) {
+                    return "<button>" + naira(n) + "</button>";
+                  })
+                  .join("") +
+                '</div><p class="note">Live matchmaking opens soon. Your balance is safe until then.</p><button class="btn ghost" data-act="close">Close</button>',
+            );
+          else if (a === "prof")
+            openSheet(
+              '<h2>Your account</h2><div class="kv"><span>Name</span><b>' +
+                esc(meta().full_name || "Not added") +
+                '</b></div><div class="kv"><span>Email</span><b>' +
+                esc(user.email || "") +
+                '</b></div><div class="kv"><span>Phone</span><b>' +
+                esc(meta().phone || "Not added") +
+                '</b></div><button class="btn ghost" data-act="logout"><span class="label">Log out</span></button>',
+            );
+          else if (a === "logout") {
+            setBusy(b, true);
+            sb.auth
+              .signOut()
+              .then(function () {
+                setBusy(b, false);
+              })
+              .catch(function () {
+                setBusy(b, false);
+              });
+          }
+        });
+        $("#sheet").addEventListener("click", function (e) {
+          if (e.target.classList.contains("bg")) closeSheet();
+        });
+
+        sb.auth
+          .getSession()
+          .then(function (r) {
+            var s = r && r.data && r.data.session;
+            if (!s) {
+              toLogin();
+              return;
+            }
+            user = s.user;
+            load();
+            S.uid = user.id;
+            document.body.classList.remove("booting");
+            render();
+          })
+          .catch(toLogin);
+        sb.auth.onAuthStateChange(function (ev, s) {
+          if (ev === "SIGNED_OUT" || (!s && ev !== "INITIAL_SESSION"))
+            toLogin();
+        });
+      })();
+    </script>
+  </body>
+</html>
