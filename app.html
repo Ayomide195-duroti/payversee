@@ -321,6 +321,175 @@
         padding: 12px 0;
         border-bottom: 1px solid var(--line);
       }
+      .head-balance {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 2px;
+        padding: 7px 10px;
+        border: 1px solid #304879;
+        border-radius: 12px;
+        background: #0d1b36;
+        white-space: nowrap;
+      }
+      .head-balance strong {
+        font-size: 14px;
+        color: #fff;
+      }
+      .head-balance .mini {
+        font-size: 9px;
+        letter-spacing: 0.5px;
+      }
+      .tier-badge {
+        font-weight: 900;
+        letter-spacing: 0.4px;
+        border: 1px solid currentColor;
+        background: #14213d;
+      }
+      .tier-free {
+        color: #c0cad9;
+        border-color: #68758b;
+      }
+      .tier-starter {
+        color: #6eb7ff;
+        border-color: #3978b5;
+      }
+      .tier-bronze {
+        color: #d99b70;
+        border-color: #93613e;
+      }
+      .tier-silver {
+        color: #d7e0ef;
+        border-color: #8795aa;
+      }
+      .tier-gold {
+        color: #f2ca68;
+        border-color: #a57b28;
+      }
+      .leadership {
+        background: linear-gradient(145deg, #101f3d, #0b1428);
+        border: 1px solid #304879;
+        border-radius: 20px;
+        padding: 18px;
+        overflow: hidden;
+      }
+      .leadership-intro {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .period-chip {
+        font-size: 11px;
+        color: #c7d5fa;
+        background: #1a2d53;
+        border: 1px solid #38568a;
+        padding: 7px 10px;
+        border-radius: 30px;
+      }
+      .podium {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 9px;
+        margin: 16px 0;
+      }
+      .podium-card {
+        min-width: 0;
+        text-align: center;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 13px 7px;
+        background: #0a1428;
+      }
+      .podium-card.first {
+        border-color: #b68b35;
+        background: linear-gradient(160deg, #3b2c12, #111a2d);
+      }
+      .podium-card.second {
+        border-color: #8998ad;
+        background: linear-gradient(160deg, #273345, #111a2d);
+      }
+      .podium-card.third {
+        border-color: #98613e;
+        background: linear-gradient(160deg, #382317, #111a2d);
+      }
+      .podium-medal {
+        font-size: 21px;
+        display: block;
+        margin-bottom: 5px;
+      }
+      .podium-name {
+        font-size: 12px;
+        font-weight: 800;
+        overflow-wrap: anywhere;
+        margin: 5px 0;
+      }
+      .podium-count {
+        font-size: 11px;
+        color: #c5d1ed;
+      }
+      .leadership-list {
+        margin-top: 8px;
+      }
+      .leadership-list .leader {
+        align-items: center;
+      }
+      .leadership-list .rank {
+        display: inline-grid;
+        place-items: center;
+        height: 27px;
+        border-radius: 8px;
+        background: #17294a;
+        margin-right: 7px;
+      }
+      .leadership-list .rank.gold {
+        background: #594316;
+        color: #ffe09a;
+      }
+      .leadership-list .rank.silver {
+        background: #344052;
+        color: #e2e9f4;
+      }
+      .leadership-list .rank.bronze {
+        background: #50301f;
+        color: #f0bd96;
+      }
+      .nav-link.active {
+        background: #263e70 !important;
+        outline: 1px solid #6285db;
+      }
+      .walkthrough-note {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 12px;
+      }
+      @media (max-width: 430px) {
+        .head {
+          gap: 8px;
+        }
+        .brand {
+          font-size: 18px;
+        }
+        .head-balance {
+          padding: 6px 7px;
+        }
+        .head-balance strong {
+          font-size: 12px;
+        }
+        .head-balance .mini {
+          font-size: 8px;
+        }
+        .podium {
+          gap: 5px;
+        }
+        .podium-card {
+          padding: 10px 4px;
+        }
+        .podium-name {
+          font-size: 11px;
+        }
+      }
       .rank {
         font-weight: 900;
         width: 28px;
@@ -403,6 +572,10 @@
         <div class="brand">
           Payversee<span>.</span>
           <div class="mini">PLAY · EARN · GROW</div>
+        </div>
+        <div class="head-balance">
+          <span class="mini">TOTAL BALANCE</span
+          ><strong id="headerBalance">₦0.00</strong>
         </div>
         <div class="profile"><div class="avatar" id="initial">P</div></div>
       </header>
@@ -494,6 +667,26 @@
             timeStyle: "short",
           });
         }
+        function weekPeriod() {
+          const now = new Date();
+          const monday = new Date(now);
+          monday.setHours(0, 0, 0, 0);
+          monday.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+          const sunday = new Date(monday);
+          sunday.setDate(monday.getDate() + 6);
+          return (
+            monday.toLocaleDateString("en-NG", {
+              day: "numeric",
+              month: "short",
+            }) +
+            " – " +
+            sunday.toLocaleDateString("en-NG", {
+              day: "numeric",
+              month: "short",
+              year: "numeric",
+            })
+          );
+        }
         async function refresh() {
           const [p, w, t, tx, s, l, o] = await Promise.all([
             db
@@ -548,6 +741,7 @@
           $("#initial").textContent = (profile.full_name || user.email || "P")
             .trim()[0]
             .toUpperCase();
+          $("#headerBalance").textContent = money(total());
           render();
           if (!onboarding.completed_at && !onboarding.skipped_at)
             showOnboarding(0);
@@ -575,16 +769,26 @@
           );
         }
         function home() {
-          return `${header()}<section class="section"><div class="sectionhead"><h2>Your wallets</h2><button class="btn ghost" data-page="wallet">View history</button></div>${walletCards()}</section><div class="grid2"><section class="card"><h2>Membership</h2><h3 class="tier-${profile.subscription_tier}">${tier()} Plan</h3><p class="muted">${profile.subscription_expires_at ? "Expires " + fmtDate(profile.subscription_expires_at) : "Choose a plan to unlock more features."}</p><button class="btn secondary" data-page="settings">Account settings</button></section><section class="card"><h2>Get started</h2><p class="muted">Explore tasks, invite eligible friends and build your rewards.</p><div class="actions"><button class="btn" data-page="task">View tasks</button><button class="btn secondary" data-page="refer">Referrals</button></div></section></div><section class="section card"><div class="sectionhead"><h2>Recent activity</h2><button class="btn ghost" data-page="wallet">See all</button></div>${txList()}</section><section class="section card"><h2>Weekly leadership</h2>${
-            leaderboard
-              .slice(0, 5)
-              .map(
-                (x, i) =>
-                  `<div class="leader"><span><b class="rank ${i === 0 ? "gold" : i === 1 ? "silver" : i === 2 ? "bronze" : ""}">#${i + 1}</b> ${x.username || "Member"}</span><span>${x.referral_count || 0} referrals · ${money(x.total_earned)}</span></div>`,
-              )
-              .join("") ||
-            '<p class="muted">The weekly leaderboard will appear when eligible referral data is available.</p>'
-          }</section>`;
+          const top = leaderboard.slice(0, 20);
+          const medals = ["🥇", "🥈", "🥉"];
+          const podiumClasses = ["first", "second", "third"];
+          return `${header()}<section class="section"><div class="sectionhead"><h2>Your wallets</h2><button class="btn ghost" data-page="wallet">View wallet details</button></div>${walletCards()}</section><div class="grid2"><section class="card"><div class="row"><h2>Membership</h2><span class="pill tier-badge tier-${profile.subscription_tier || "free"}">${tier().toUpperCase()}</span></div><h3 class="tier-${profile.subscription_tier || "free"}">${tier()} Plan</h3><p class="muted">${profile.subscription_expires_at ? "Expires " + fmtDate(profile.subscription_expires_at) : "Choose a plan to unlock more features."}</p><button class="btn secondary" data-page="settings">Account settings</button></section><section class="card"><h2>Get started</h2><p class="muted">Explore tasks, invite eligible friends and build your rewards.</p><div class="actions"><button class="btn" data-page="task">View tasks</button><button class="btn secondary" data-page="refer">Referrals</button></div></section></div><section class="section leadership"><div class="leadership-intro"><div><span class="pill">PAVERSEE RECOGNITION</span><h2 style="margin:10px 0 5px">Weekly Leadership</h2><p class="muted" style="margin:0">Celebrating the 20 leading eligible referrers.</p></div><span class="period-chip">THIS WEEK · ${weekPeriod()}</span></div>${
+            top.length
+              ? `<div class="podium">${top
+                  .slice(0, 3)
+                  .map(
+                    (x, i) =>
+                      `<div class="podium-card ${podiumClasses[i]}"><span class="podium-medal">${medals[i]}</span><div class="mini">${["1ST PLACE · GOLD", "2ND PLACE · SILVER", "3RD PLACE · BRONZE"][i]}</div><div class="podium-name">${x.username || "Member"}</div><div class="podium-count">${Number(x.referral_count || 0)} successful referrals</div><strong>${money(x.total_earned)}</strong><div class="mini">referral earnings</div></div>`,
+                  )
+                  .join("")}</div><div class="leadership-list">${top
+                  .slice(3, 20)
+                  .map(
+                    (x, i) =>
+                      `<div class="leader"><span><b class="rank">#${i + 4}</b><b>${x.username || "Member"}</b></span><span class="mini">${Number(x.referral_count || 0)} referrals · ${money(x.total_earned)}</span></div>`,
+                  )
+                  .join("")}</div>`
+              : '<p class="muted">The weekly leaderboard will appear when verified eligible referral data is available.</p>'
+          }<p class="walkthrough-note">Rankings are based on eligible referral data supplied by the platform leaderboard.</p></section><section class="section card"><div class="sectionhead"><h2>Recent activity</h2><button class="btn ghost" data-page="wallet">See all</button></div>${txList()}</section>`;
         }
         function wallet() {
           return `<div class="sectionhead"><h2>Your wallets</h2><span class="pill">Manual withdrawals</span></div>${walletCards()}<div class="card"><h2>Wallet history</h2><p class="muted">Every wallet has its own transaction history. Select a wallet to filter.</p><select id="txFilter" class="field" style="width:100%;padding:12px;background:#071126;color:white;border:1px solid var(--line);border-radius:10px"><option value="all">All wallets</option>${Object.keys(
@@ -602,7 +806,7 @@
           return `<div class="card"><h2>Your referrals</h2>${profile.subscription_tier === "free" ? '<p class="notice">Referral tracking and commissions are not active on the Free plan. You may share your code, but clicks, registrations and commissions are not tracked.</p>' : '<p class="muted">Eligible paid-plan referrals and commissions will appear here.</p>'}<p class="mini">Your referral code</p><h2>${profile.referral_code || "Not assigned"}</h2><button class="btn" data-action="copyref">Copy referral code</button></div><div class="card"><h2>Top 20 weekly referrers</h2>${leaderboard.map((x, i) => `<div class="leader"><span><b class="rank ${i === 0 ? "gold" : i === 1 ? "silver" : i === 2 ? "bronze" : ""}">#${i + 1}</b> ${x.username || "Member"}</span><span>${x.referral_count || 0} referrals · ${money(x.total_earned)}</span></div>`).join("") || '<p class="muted">No leaderboard entries yet.</p>'}</div>`;
         }
         function settingsPage() {
-          return `<div class="card"><h2>Settings</h2><div class="field"><label>Full name</label><input id="fullName" value="${profile.full_name || ""}"></div><div class="field"><label>Username</label><input id="username" value="${profile.username || ""}"></div><div class="field"><label>Phone</label><input id="phone" value="${profile.phone || ""}"></div><button class="btn" data-action="saveprofile">Save profile</button></div><div class="card"><h2>Bank details</h2><div class="field"><label>Bank name</label><input id="bankName" placeholder="Bank name"></div><div class="field"><label>Account number</label><input id="accountNo" maxlength="10" inputmode="numeric" placeholder="10 digits"></div><div class="field"><label>Account name</label><input id="accountName" placeholder="Account holder name"></div><button class="btn" data-action="savebank">Save bank details</button></div><div class="card"><h2>Transaction PIN</h2><p class="muted">Use a 4 to 6 digit PIN to authorise withdrawals.</p><input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="New PIN"><button class="btn secondary" data-action="savepin">Set PIN</button></div><div class="card"><h2>Security</h2><button class="btn ghost" data-action="resetpass">Send password reset email</button><button class="btn ghost" data-action="logout">Sign out</button></div>`;
+          return `<div class="card"><h2>Settings</h2><div class="field"><label>Full name</label><input id="fullName" value="${profile.full_name || ""}"></div><div class="field"><label>Username</label><input id="username" value="${profile.username || ""}"></div><div class="field"><label>Phone</label><input id="phone" value="${profile.phone || ""}"></div><button class="btn" data-action="saveprofile">Save profile</button></div><div class="card"><h2>Bank details</h2><div class="field"><label>Bank name</label><input id="bankName" placeholder="Bank name"></div><div class="field"><label>Account number</label><input id="accountNo" maxlength="10" inputmode="numeric" placeholder="10 digits"></div><div class="field"><label>Account name</label><input id="accountName" placeholder="Account holder name"></div><button class="btn" data-action="savebank">Save bank details</button></div><div class="card"><h2>Transaction PIN</h2><p class="muted">Use a 4 to 6 digit PIN to authorise withdrawals.</p><input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="New PIN"><button class="btn secondary" data-action="savepin">Set PIN</button></div><div class="card"><h2>Help and security</h2><button class="btn secondary" data-action="replaywalkthrough">Replay getting started walkthrough</button><button class="btn ghost" data-action="resetpass">Send password reset email</button><button class="btn ghost" data-action="logout">Sign out</button></div>`;
         }
         function render() {
           let html =
@@ -624,45 +828,93 @@
                             ? `<div class="card"><h2>Courses</h2><p class="muted">Courses are being prepared. Access starts from Bronze plan.</p></div>`
                             : `<div class="card"><h2>Social media promotions</h2><p class="muted">Submit a campaign link for manual review. Approved rewards go to Social Media Balance.</p><p>Campaign submissions will be enabled in the next backend stage.</p></div>`;
           $("#app").innerHTML = html;
+          document.querySelectorAll("#drawer [data-page]").forEach((b) => {
+            const active = b.dataset.page === page;
+            b.classList.toggle("active", active);
+            if (active) b.setAttribute("aria-current", "page");
+            else b.removeAttribute("aria-current");
+          });
         }
         function showOnboarding(step) {
           const steps = [
             [
-              "Welcome to Payversee",
-              "Your dashboard brings together your total balance, separate wallets and account activity.",
+              "Welcome to PAVERSEE",
+              "Your account home brings together your balance, membership and important updates.",
             ],
             [
-              "Understand your wallets",
-              "Deposits, referrals, social promotions, earnings and tasks are kept in five separate balances.",
+              "Your dashboard",
+              "Use the home page to check your accumulated balance, membership and weekly Leadership.",
             ],
             [
-              "Earn responsibly",
-              "Tasks, referrals and games have tier eligibility rules. Rewards are credited only after server-side approval.",
+              "Subscription plans",
+              "Your plan controls access to eligible earning features. Review the plan details before activating or upgrading.",
             ],
             [
-              "Withdraw securely",
-              "Withdrawals are manual for now. Add bank details and a transaction PIN in Settings.",
+              "Your five wallets",
+              "Deposit, Referral, Social Media, Earnings and Task balances are kept separate.",
+            ],
+            [
+              "How tasks work",
+              "Complete eligible tasks, submit the required proof and wait for admin review before a reward is credited.",
+            ],
+            [
+              "Referrals",
+              "Eligible paid members can earn through verified referrals. Free Plan referral activity is not tracked.",
+            ],
+            [
+              "Social media promotions",
+              "Submit eligible promotion links for review. Approved rewards go to Social Media Balance.",
+            ],
+            [
+              "Games",
+              "Games are subject to your membership eligibility and secure game availability. Never trust unofficial game or payment links.",
+            ],
+            [
+              "Digital courses",
+              "Browse courses made available for your membership tier.",
+            ],
+            [
+              "Marketplace",
+              "The PAVERSEE Marketplace is coming soon. Purchases and sales are not enabled yet.",
+            ],
+            [
+              "Settings and account security",
+              "Manage your profile, bank details, transaction PIN, password and appearance from Settings.",
             ],
           ];
           modal(
-            `<span class="pill">GETTING STARTED · ${step + 1} / ${steps.length}</span><h2>${steps[step][0]}</h2><p class="muted">${steps[step][1]}</p><div class="actions"><button class="btn" id="onNext">${step === steps.length - 1 ? "Finish" : "Continue"}</button><button class="btn ghost" id="onSkip">Skip</button></div>`,
+            `<span class="pill">GETTING STARTED · STEP ${step + 1} OF ${steps.length}</span><h2>${steps[step][0]}</h2><p class="muted">${steps[step][1]}</p><div class="status">${Math.round(((step + 1) / steps.length) * 100)}% complete</div><div class="actions"><button class="btn" id="onNext">${step === steps.length - 1 ? "Finish" : "Continue"}</button><button class="btn ghost" id="onSkip">Skip walkthrough</button></div>`,
           );
           $("#onNext").onclick = async () => {
             if (step < steps.length - 1) showOnboarding(step + 1);
             else {
-              await db.from("user_onboarding").upsert({
-                user_id: user.id,
-                completed_at: new Date().toISOString(),
-                skipped_at: null,
-              });
+              const { error } = await db
+                .from("user_onboarding")
+                .upsert({
+                  user_id: user.id,
+                  completed_at: new Date().toISOString(),
+                  skipped_at: null,
+                });
+              if (error) {
+                notice(error.message, true);
+                return;
+              }
+              onboarding.completed_at = new Date().toISOString();
               $("#modal").classList.remove("show");
             }
           };
           $("#onSkip").onclick = async () => {
-            await db.from("user_onboarding").upsert({
-              user_id: user.id,
-              skipped_at: new Date().toISOString(),
-            });
+            const { error } = await db
+              .from("user_onboarding")
+              .upsert({
+                user_id: user.id,
+                skipped_at: new Date().toISOString(),
+              });
+            if (error) {
+              notice(error.message, true);
+              return;
+            }
+            onboarding.skipped_at = new Date().toISOString();
             $("#modal").classList.remove("show");
           };
         }
@@ -705,7 +957,10 @@
             b.disabled = false;
           };
         }
-        $("#menu").onclick = () => $("#drawer").classList.toggle("open");
+        $("#menu").onclick = () => {
+          const open = $("#drawer").classList.toggle("open");
+          $("#menu").setAttribute("aria-expanded", String(open));
+        };
         $("#close").onclick = () => $("#modal").classList.remove("show");
         $("#modal").onclick = (e) => {
           if (e.target.id === "modal") $("#modal").classList.remove("show");
@@ -755,12 +1010,14 @@
                 : (notice("Profile updated."), refresh());
             }
             if (act === "savebank") {
-              let { error } = await db.from("user_bank_accounts").upsert({
-                user_id: user.id,
-                bank_name: $("#bankName").value,
-                account_number: $("#accountNo").value,
-                account_name: $("#accountName").value,
-              });
+              let { error } = await db
+                .from("user_bank_accounts")
+                .upsert({
+                  user_id: user.id,
+                  bank_name: $("#bankName").value,
+                  account_number: $("#accountNo").value,
+                  account_name: $("#accountName").value,
+                });
               error
                 ? notice(error.message, true)
                 : notice("Bank details saved.");
@@ -772,6 +1029,9 @@
               error
                 ? notice(error.message, true)
                 : notice("Transaction PIN updated.");
+            }
+            if (act === "replaywalkthrough") {
+              showOnboarding(0);
             }
             if (act === "resetpass") {
               let { error } = await db.auth.resetPasswordForEmail(user.email, {

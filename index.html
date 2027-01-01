@@ -577,7 +577,7 @@ dialog ul{padding-left:18px;display:grid;gap:9px;font-size:.88rem;line-height:1.
     document.body.classList.remove('booting');
     var h = hashView();
     if(recovering){ show('reset'); return; }
-    if(signedIn){ location.replace('dashboard.html'); return; }
+    if(signedIn){ location.replace('app.html'); return; }
     if(AUTH_VIEWS.indexOf(h) > -1 || h === 'check'){ show(h === 'check' ? 'login' : h); return; }
     show('login');
   }
@@ -780,3 +780,4 @@ dialog ul{padding-left:18px;display:grid;gap:9px;font-size:.88rem;line-height:1.
 </script>
 </body>
 </html>
+
