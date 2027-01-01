@@ -1681,7 +1681,7 @@
           } else if (tab === "refer") {
             var link =
               location.origin +
-              location.pathname +
+              location.pathname.replace(/dashboard\.html$/, "") +
               "?ref=" +
               user.id.slice(0, 8);
             v =
