@@ -613,12 +613,7 @@
         display: none !important;
       }
       body.booting .card,
-      body.booting .help,
-      body.booting #app {
-        visibility: hidden;
-      }
-
-      dialog {
+      body.booting .help dialog {
         margin: auto;
         max-width: min(430px, 92vw);
         width: 100%;
@@ -1299,7 +1294,11 @@
     <div class="vignette" aria-hidden="true"></div>
 
     <div id="app">
-      <div id="view"></div>
+      <div id="view">
+        <div class="g" style="margin-top: 40px; text-align: center">
+          <b>Loading your dashboard...</b>
+        </div>
+      </div>
       <nav class="nav"><div id="nav"></div></nav>
       <div id="sheet" class="sheet" hidden>
         <div class="bg"></div>
@@ -1312,6 +1311,19 @@
     <script>
       (function () {
         "use strict";
+        function fail(m) {
+          var v0 = document.getElementById("view");
+          document.body.classList.remove("booting");
+          if (v0)
+            v0.innerHTML =
+              '<div class="g" style="margin-top:40px"><b>The dashboard could not load.</b><p class="note">' +
+              m +
+              ' <a href="index.html">Back to log in</a></p></div>';
+        }
+        if (!window.supabase) {
+          fail("Check your internet connection and refresh the page.");
+          return;
+        }
         var SUPABASE_URL = "https://squepezrpzjypviyxfmb.supabase.co";
         var SUPABASE_KEY = "sb_publishable_qz3SFyxYTiAvaDPWLnyRRg_6FfO7BuP";
         var $ = function (s, r) {
@@ -2018,7 +2030,13 @@
             document.body.classList.remove("booting");
             render();
           })
-          .catch(toLogin);
+          .catch(function (err) {
+            fail(
+              "Something went wrong: " +
+                (err && err.message ? err.message : "unknown error") +
+                ".",
+            );
+          });
         sb.auth.onAuthStateChange(function (ev, s) {
           if (ev === "SIGNED_OUT" || (!s && ev !== "INITIAL_SESSION"))
             toLogin();
